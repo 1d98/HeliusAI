@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# OpenCode plugin
+.opencode/
+opencode.json
+
+# Agent workspace (не коммитим — рабочие файлы агентов)
+.agents/
+
+# Generated code
+src/generated/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/Cargo.lock
+src-tauri/WixTools/
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Vite
+*.local
+
+# TypeScript build info
+.tsbuild/
+*.tsbuildinfo
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

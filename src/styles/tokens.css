@@ -1,0 +1,71 @@
+:root {
+  /* Helius palette (shadcn-style) — light mode defaults */
+  --color-background: oklch(0.99 0 0);
+  --color-foreground: oklch(0.18 0.005 270);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.18 0.005 270);
+  --color-muted: oklch(0.96 0.005 270);
+  --color-muted-foreground: oklch(0.55 0.01 270);
+  --color-border: oklch(0.92 0.005 270);
+  --color-input: oklch(0.92 0.005 270);
+  --color-ring: oklch(0.55 0.18 270);
+  --color-primary: oklch(0.45 0.18 270);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-secondary: oklch(0.94 0.01 270);
+  --color-secondary-foreground: oklch(0.25 0.01 270);
+  --color-accent: oklch(0.94 0.01 270);
+  --color-accent-foreground: oklch(0.25 0.01 270);
+  --color-destructive: oklch(0.55 0.22 25);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-success: oklch(0.55 0.18 145);
+  --color-warning: oklch(0.7 0.15 80);
+
+  /* Helius legacy tokens (kept for compatibility) */
+  --color-helius-fg: oklch(0.18 0.02 270);
+  --color-helius-bg: oklch(0.98 0.01 270);
+  --color-helius-accent: oklch(0.65 0.18 270);
+  --color-helius-muted: oklch(0.55 0.02 270);
+
+  --color-status-ready: oklch(0.65 0.18 145);
+  --color-status-starting: oklch(0.75 0.15 80);
+  --color-status-error: oklch(0.60 0.22 25);
+  --color-status-idle: oklch(0.55 0.02 270);
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html.theme-dark {
+  /* Dark mode override — driven by settings-store adding
+     .theme-dark to <html> and the @custom-variant dark rule in
+     globals.css rebinding the `dark:` utility. */
+  --color-background: oklch(0.13 0.005 270);
+  --color-foreground: oklch(0.95 0.005 270);
+  --color-card: oklch(0.16 0.005 270);
+  --color-card-foreground: oklch(0.95 0.005 270);
+  --color-muted: oklch(0.2 0.01 270);
+  --color-muted-foreground: oklch(0.65 0.01 270);
+  --color-border: oklch(0.25 0.01 270);
+  --color-input: oklch(0.25 0.01 270);
+  --color-ring: oklch(0.7 0.18 270);
+  --color-primary: oklch(0.7 0.18 270);
+  --color-primary-foreground: oklch(0.13 0.005 270);
+  --color-secondary: oklch(0.22 0.01 270);
+  --color-secondary-foreground: oklch(0.95 0.005 270);
+  --color-accent: oklch(0.22 0.01 270);
+  --color-accent-foreground: oklch(0.95 0.005 270);
+  --color-destructive: oklch(0.7 0.22 25);
+  --color-destructive-foreground: oklch(0.13 0.005 270);
+  --color-success: oklch(0.7 0.18 145);
+  --color-warning: oklch(0.78 0.15 80);
+
+  --color-helius-fg: oklch(0.96 0.01 270);
+  --color-helius-bg: oklch(0.16 0.02 270);
+  --color-helius-accent: oklch(0.7 0.18 270);
+  --color-helius-muted: oklch(0.65 0.02 270);
+
+  --color-status-ready: oklch(0.7 0.18 145);
+  --color-status-starting: oklch(0.78 0.15 80);
+  --color-status-error: oklch(0.7 0.22 25);
+  --color-status-idle: oklch(0.65 0.02 270);
+}

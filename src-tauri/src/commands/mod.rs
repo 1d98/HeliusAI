@@ -1,0 +1,13 @@
+pub mod chat;
+pub mod download;
+pub mod export;
+pub mod huggingface;
+pub mod mcp;
+pub mod models;
+pub mod permissions;
+pub mod providers;
+pub mod sessions;
+pub mod settings;
+pub mod sidecar;
+pub mod system;
+pub mod system_prompts;

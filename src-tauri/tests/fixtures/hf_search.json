@@ -1,0 +1,71 @@
+[
+  {
+    "_id": "65a1aa2b2d3b3c3b3b3b3b3b",
+    "id": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "author": "Qwen",
+    "gated": false,
+    "lastModified": "2025-01-15T08:30:00.000Z",
+    "likes": 245,
+    "private": false,
+    "downloads": 523000,
+    "tags": ["gguf", "text-generation", "conversational"],
+    "pipeline_tag": "text-generation",
+    "library_name": "gguf",
+    "trendingScore": 128.5,
+    "siblings": [
+      {"rfilename": "qwen2.5-7b-instruct-q5_k_m.gguf", "size": 4930000000, "lfs": {"oid": "sha256:abc", "size": 4930000000}},
+      {"rfilename": "qwen2.5-7b-instruct-q4_k_m.gguf", "size": 4400000000, "lfs": {"oid": "sha256:def", "size": 4400000000}},
+      {"rfilename": "README.md"}
+    ]
+  },
+  {
+    "_id": "65a1aa2b2d3b3c3b3b3b3b3c",
+    "id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "author": "Qwen",
+    "gated": false,
+    "lastModified": "2025-01-10T12:00:00.000Z",
+    "likes": 156,
+    "private": false,
+    "downloads": 812000,
+    "tags": ["gguf", "text-generation"],
+    "pipeline_tag": "text-generation",
+    "library_name": "gguf",
+    "trendingScore": 200.1,
+    "siblings": [
+      {"rfilename": "qwen2.5-1.5b-instruct-q8_0.gguf", "size": 1700000000, "lfs": {"oid": "sha256:xyz", "size": 1700000000}}
+    ]
+  },
+  {
+    "_id": "65a1aa2b2d3b3c3b3b3b3b3d",
+    "id": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "author": "Qwen",
+    "gated": false,
+    "lastModified": "2025-01-12T10:00:00.000Z",
+    "likes": 89,
+    "private": false,
+    "downloads": 234000,
+    "tags": ["gguf", "text-generation"],
+    "pipeline_tag": "text-generation",
+    "library_name": "gguf",
+    "trendingScore": 75.3,
+    "siblings": [
+      {"rfilename": "qwen2.5-3b-instruct-q4_k_m.gguf", "size": 2100000000, "lfs": {"oid": "sha256:abc", "size": 2100000000}}
+    ]
+  },
+  {
+    "_id": "65a1aa2b2d3b3c3b3b3b3b3e",
+    "id": "SomeOrg/no-gguf-here",
+    "author": "SomeOrg",
+    "gated": false,
+    "lastModified": "2025-01-09T10:00:00.000Z",
+    "likes": 10,
+    "private": false,
+    "downloads": 1000,
+    "tags": ["gguf", "transformers"],
+    "pipeline_tag": "text-generation",
+    "siblings": [
+      {"rfilename": "model.safetensors", "size": 4000000000},
+      {"rfilename": "README.md"}
+    ]
+  }
+]
