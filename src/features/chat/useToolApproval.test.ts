@@ -175,7 +175,9 @@ describe('useToolApproval', () => {
       await Promise.resolve();
     });
 
-    expect(unlistenCalled, 'unlisten fn must be called for listeners resolved after unmount').toBe(true);
+    expect(unlistenCalled, 'unlisten fn must be called for listeners resolved after unmount').toBe(
+      true,
+    );
 
     // And the captured handler must not cause a setState call.
     // (We can't easily assert "no setState happened" in jsdom,

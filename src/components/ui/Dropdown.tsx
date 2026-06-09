@@ -126,7 +126,9 @@ export function Dropdown({
                     {opt.description}
                   </span>
                 )}
-                {isSelected && <Check size={14} className="text-zinc-500 dark:text-zinc-400 shrink-0" />}
+                {isSelected && (
+                  <Check size={14} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                )}
               </button>
             );
           })}

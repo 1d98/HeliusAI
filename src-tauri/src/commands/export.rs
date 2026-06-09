@@ -36,7 +36,8 @@ pub async fn export_session(
         .await?
         .ok_or_else(|| AppError::NotFound(format!("session {} not found", request.session_id)))?;
 
-    let messages: Vec<ChatMessage> = sessions::load_messages(&state.paths, &request.session_id).await?;
+    let messages: Vec<ChatMessage> =
+        sessions::load_messages(&state.paths, &request.session_id).await?;
 
     let body: String = match request.format {
         ExportFormat::Markdown => render_markdown(&session, &messages),
@@ -254,10 +255,16 @@ mod tests {
             ),
         ];
         let md = render_markdown(&session, &messages);
-        assert!(md.contains("title: \"Test chat\""), "frontmatter title missing: {md}");
+        assert!(
+            md.contains("title: \"Test chat\""),
+            "frontmatter title missing: {md}"
+        );
         assert!(md.contains("# Test chat"), "h1 missing");
         assert!(md.contains("## User"), "User role section missing");
-        assert!(md.contains("## Assistant"), "Assistant role section missing");
+        assert!(
+            md.contains("## Assistant"),
+            "Assistant role section missing"
+        );
         assert!(md.contains("<details>"), "thinking <details> missing");
         assert!(md.contains("Greeting"), "thinking content missing");
         assert!(md.contains("3.0 tok/s"), "metrics line missing");
@@ -271,9 +278,18 @@ mod tests {
         };
         let messages = vec![msg("u1", ChatRole::User, "Hello", 1, None, None)];
         let md = render_markdown(&session, &messages);
-        assert!(!md.contains("system_prompt"), "system_prompt must be omitted when None");
-        assert!(!md.contains("<details>"), "thinking must be omitted when None");
-        assert!(!md.contains("tok/s"), "metrics line must be omitted when None");
+        assert!(
+            !md.contains("system_prompt"),
+            "system_prompt must be omitted when None"
+        );
+        assert!(
+            !md.contains("<details>"),
+            "thinking must be omitted when None"
+        );
+        assert!(
+            !md.contains("tok/s"),
+            "metrics line must be omitted when None"
+        );
     }
 
     #[test]
@@ -346,6 +362,9 @@ mod tests {
             ..sample_session()
         };
         let name = default_filename(&session, ExportFormat::Markdown);
-        assert!(name.starts_with("chat-"), "expected fallback to 'chat', got: {name}");
+        assert!(
+            name.starts_with("chat-"),
+            "expected fallback to 'chat', got: {name}"
+        );
     }
 }

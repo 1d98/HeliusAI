@@ -73,10 +73,7 @@ impl Tool for HttpFetchTool {
                 "only http/https URLs allowed: {url}"
             )));
         }
-        let method = args
-            .get("method")
-            .and_then(|v| v.as_str())
-            .unwrap_or("GET");
+        let method = args.get("method").and_then(|v| v.as_str()).unwrap_or("GET");
         let timeout_ms = args
             .get("timeout_ms")
             .and_then(|v| v.as_u64())
@@ -164,10 +161,7 @@ mod tests {
             Some(200)
         );
         assert_eq!(
-            res.content
-                .get("body")
-                .and_then(|v| v.as_str())
-                .unwrap(),
+            res.content.get("body").and_then(|v| v.as_str()).unwrap(),
             "hi there"
         );
         assert_eq!(

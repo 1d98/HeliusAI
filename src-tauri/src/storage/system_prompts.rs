@@ -50,7 +50,9 @@ fn validate_body(body: &str) -> Result<()> {
         return Err(AppError::Invalid("preset body cannot be empty".into()));
     }
     if body.len() > 32_768 {
-        return Err(AppError::Invalid("preset body too long (max 32 KiB)".into()));
+        return Err(AppError::Invalid(
+            "preset body too long (max 32 KiB)".into(),
+        ));
     }
     Ok(())
 }
@@ -81,7 +83,11 @@ pub async fn create(pool: &SqlitePool, input: NewSystemPromptPreset) -> Result<S
     validate_body(&input.body)?;
     let id = Uuid::now_v7().to_string();
     let now = Utc::now().timestamp();
-    let description = input.description.as_deref().map(str::trim).filter(|s| !s.is_empty());
+    let description = input
+        .description
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
     let result = sqlx::query(
         "INSERT INTO system_prompts (id, name, description, body, created_at, updated_at) \
          VALUES (?, ?, ?, ?, ?, ?)",
@@ -115,10 +121,17 @@ pub async fn create(pool: &SqlitePool, input: NewSystemPromptPreset) -> Result<S
     })
 }
 
-pub async fn update(pool: &SqlitePool, input: UpdateSystemPromptPreset) -> Result<SystemPromptPreset> {
+pub async fn update(
+    pool: &SqlitePool,
+    input: UpdateSystemPromptPreset,
+) -> Result<SystemPromptPreset> {
     validate_name(&input.name)?;
     validate_body(&input.body)?;
-    let description = input.description.as_deref().map(str::trim).filter(|s| !s.is_empty());
+    let description = input
+        .description
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
     let now = Utc::now().timestamp();
     let result = sqlx::query(
         "UPDATE system_prompts SET name = ?, description = ?, body = ?, updated_at = ? \
@@ -191,7 +204,10 @@ mod tests {
 
         let created = create(
             &pool,
-            sample("My reviewer", "Act as a code reviewer with strict standards."),
+            sample(
+                "My reviewer",
+                "Act as a code reviewer with strict standards.",
+            ),
         )
         .await
         .expect("create");

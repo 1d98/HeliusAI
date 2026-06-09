@@ -19,8 +19,7 @@ export default function SettingsRoute() {
     document.title = `${t('settings.title')} — HeliusAI`;
   }, [t]);
 
-  const tab: Tab =
-    userTab ?? (activeProviderId === 'ollama-local' ? 'ollama' : 'llamacpp');
+  const tab: Tab = userTab ?? (activeProviderId === 'ollama-local' ? 'ollama' : 'llamacpp');
   const setTab = (next: Tab) => setUserTab(next);
 
   return (
@@ -30,9 +29,7 @@ export default function SettingsRoute() {
     >
       <header className="mb-4">
         <h1 className="text-2xl font-semibold">{t('settings.title')}</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-          {t('settings.subtitle')}
-        </p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">{t('settings.subtitle')}</p>
       </header>
 
       <nav

@@ -15,12 +15,7 @@ import {
 
 describe('system-prompts', () => {
   test('PRESETS exposes the four documented presets in order', () => {
-    expect(PRESETS.map((p) => p.id)).toEqual([
-      'default',
-      'coder',
-      'translator',
-      'analyzer',
-    ]);
+    expect(PRESETS.map((p) => p.id)).toEqual(['default', 'coder', 'translator', 'analyzer']);
   });
 
   test('getSystemPrompt falls back to canonical English when i18n has no key', () => {
@@ -71,8 +66,14 @@ describe('system-prompts', () => {
     expect(matchPresetByPrompt('')).toBeNull();
     // The default locale is 'en' so getSystemPrompt returns the
     // i18n-resolved English text, not the canonical PRESET_PROMPTS.
-    expect(matchPresetByPrompt(getSystemPrompt('coder'))).toEqual({ kind: 'built-in', id: 'coder' });
-    expect(matchPresetByPrompt(`  ${getSystemPrompt('translator')}  `)).toEqual({ kind: 'built-in', id: 'translator' });
+    expect(matchPresetByPrompt(getSystemPrompt('coder'))).toEqual({
+      kind: 'built-in',
+      id: 'coder',
+    });
+    expect(matchPresetByPrompt(`  ${getSystemPrompt('translator')}  `)).toEqual({
+      kind: 'built-in',
+      id: 'translator',
+    });
     expect(matchPresetByPrompt('Custom instructions the user wrote')).toBeNull();
   });
 

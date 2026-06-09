@@ -3,10 +3,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { OnboardingTour } from './OnboardingTour';
 
-import {
-  TOTAL_ONBOARDING_STEPS,
-  useOnboardingStore,
-} from '@/features/system/onboarding-store';
+import { TOTAL_ONBOARDING_STEPS, useOnboardingStore } from '@/features/system/onboarding-store';
 
 describe('OnboardingTour', () => {
   beforeEach(() => {

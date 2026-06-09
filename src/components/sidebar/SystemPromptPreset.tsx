@@ -200,7 +200,11 @@ function PresetFormModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={editing ? t('preset.manage.editTitle', 'Edit preset') : t('preset.manage.addTitle', 'New preset')}
+      aria-label={
+        editing
+          ? t('preset.manage.editTitle', 'Edit preset')
+          : t('preset.manage.addTitle', 'New preset')
+      }
       className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -367,10 +371,7 @@ function ManagePresetsModal({
                   className="flex items-start gap-2 px-2.5 py-1.5 rounded-md text-sm text-zinc-700 dark:text-zinc-300"
                   data-testid={`manage-preset-builtin-${p.id}`}
                 >
-                  <Icon
-                    size={14}
-                    className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400"
-                  />
+                  <Icon size={14} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
                   <div className="flex-1 min-w-0">
                     <div className="font-medium">{t(`preset.${p.id}.label`, p.id)}</div>
                     <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
@@ -425,7 +426,11 @@ function ManagePresetsModal({
                     <InlineConfirm
                       triggerIcon={Trash2}
                       triggerLabel={t('common.delete', 'Delete')}
-                      confirmLabel={t('preset.manage.deleteConfirm', { name: p.name }, 'Delete preset "{{name}}"?')}
+                      confirmLabel={t(
+                        'preset.manage.deleteConfirm',
+                        { name: p.name },
+                        'Delete preset "{{name}}"?',
+                      )}
                       variant="danger"
                       onConfirm={async () => {
                         try {
@@ -461,8 +466,7 @@ export function SystemPromptPreset() {
 
   const sessionQuery = useQuery({
     queryKey: ['session', activeSessionId],
-    queryFn: () =>
-      activeSessionId ? sessionsApi.get(activeSessionId) : Promise.resolve(null),
+    queryFn: () => (activeSessionId ? sessionsApi.get(activeSessionId) : Promise.resolve(null)),
     enabled: !!activeSessionId,
   });
 
@@ -584,7 +588,8 @@ export function SystemPromptPreset() {
           isCustomFreeForm && currentPrompt
             ? currentPrompt
             : currentMatch
-              ? resolvePresetBody(currentMatch, customs, t) ?? t('preset.placeholder', 'System prompt')
+              ? (resolvePresetBody(currentMatch, customs, t) ??
+                t('preset.placeholder', 'System prompt'))
               : t('preset.placeholder', 'System prompt')
         }
         className={cn(
@@ -648,15 +653,10 @@ export function SystemPromptPreset() {
                     : 'text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800',
                 )}
               >
-                <Icon
-                  size={14}
-                  className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400"
-                />
+                <Icon size={14} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
                 <span className="flex-1 min-w-0">
                   <span className="flex items-center gap-1.5">
-                    <span className="font-medium">
-                      {t(`preset.${p.id}.label`, p.id)}
-                    </span>
+                    <span className="font-medium">{t(`preset.${p.id}.label`, p.id)}</span>
                     {isActive && (
                       <span className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                         · {t('preset.menu.current', 'Current')}
@@ -746,15 +746,10 @@ export function SystemPromptPreset() {
                 : 'text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800',
             )}
           >
-            <Edit3
-              size={14}
-              className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400"
-            />
+            <Edit3 size={14} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
             <span className="flex-1 min-w-0">
               <span className="flex items-center gap-1.5">
-                <span className="font-medium">
-                  {t('preset.custom', 'Custom prompt')}
-                </span>
+                <span className="font-medium">{t('preset.custom', 'Custom prompt')}</span>
                 {isCustomFreeForm && (
                   <span className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     · {t('preset.menu.current', 'Current')}

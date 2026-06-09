@@ -83,9 +83,7 @@ export function ProvidersDebug() {
         ? 'starting'
         : 'idle';
   const statusColor = STATUS_COLORS[statusKey] ?? STATUS_COLORS.idle;
-  const statusText = sidecarError
-    ? `error: ${sidecarError}`
-    : sidecar?.state ?? 'idle';
+  const statusText = sidecarError ? `error: ${sidecarError}` : (sidecar?.state ?? 'idle');
 
   const cardStyle: React.CSSProperties = {
     borderColor: 'var(--color-helius-muted)',
@@ -101,10 +99,7 @@ export function ProvidersDebug() {
   };
 
   return (
-    <div
-      className="p-6 max-w-4xl mx-auto"
-      style={{ color: 'var(--color-helius-fg)' }}
-    >
+    <div className="p-6 max-w-4xl mx-auto" style={{ color: 'var(--color-helius-fg)' }}>
       <header className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Providers (debug)</h1>
         <div
@@ -116,10 +111,7 @@ export function ProvidersDebug() {
         </div>
       </header>
 
-      <section
-        className="mb-6 p-4 rounded border"
-        style={cardStyle}
-      >
+      <section className="mb-6 p-4 rounded border" style={cardStyle}>
         <h2 className="text-lg font-medium mb-2">Local llama.cpp</h2>
         <div className="flex items-center gap-3 mb-3">
           <span
@@ -129,9 +121,7 @@ export function ProvidersDebug() {
           />
           <span className="text-sm">
             {statusText}
-            {sidecar
-              ? ` (port ${sidecar.port}, pid ${sidecar.pid})`
-              : ''}
+            {sidecar ? ` (port ${sidecar.port}, pid ${sidecar.pid})` : ''}
           </span>
         </div>
         <div className="flex gap-2 mb-3">
@@ -167,13 +157,8 @@ export function ProvidersDebug() {
 
         {modelsQuery.data && (
           <div className="mt-3">
-            <h3 className="text-sm font-medium mb-1">
-              Loaded models (GET /v1/models):
-            </h3>
-            <pre
-              className="p-3 rounded text-xs overflow-auto"
-              style={codeBlockStyle}
-            >
+            <h3 className="text-sm font-medium mb-1">Loaded models (GET /v1/models):</h3>
+            <pre className="p-3 rounded text-xs overflow-auto" style={codeBlockStyle}>
               {JSON.stringify(modelsQuery.data, null, 2)}
             </pre>
           </div>
@@ -182,13 +167,9 @@ export function ProvidersDebug() {
 
       <section className="p-4 rounded border" style={cardStyle}>
         <h2 className="text-lg font-medium mb-2">Ollama</h2>
-        <p className="text-sm opacity-70">
-          Running on default http://localhost:11434
-        </p>
+        <p className="text-sm opacity-70">Running on default http://localhost:11434</p>
         {ollama && (
-          <p className="text-xs mt-1">
-            Provider info: {JSON.stringify(ollama.capabilities)}
-          </p>
+          <p className="text-xs mt-1">Provider info: {JSON.stringify(ollama.capabilities)}</p>
         )}
       </section>
     </div>

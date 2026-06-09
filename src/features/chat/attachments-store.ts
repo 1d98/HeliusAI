@@ -31,9 +31,7 @@ export const useAttachmentsStore = create<State>((set, get) => ({
     }
     const totalSize = combined.reduce((sum, f) => sum + f.size, 0);
     if (totalSize > MAX_TOTAL_SIZE) {
-      console.warn(
-        `[attachments] total size ${totalSize} exceeds limit ${MAX_TOTAL_SIZE} bytes`,
-      );
+      console.warn(`[attachments] total size ${totalSize} exceeds limit ${MAX_TOTAL_SIZE} bytes`);
     }
     set({ files: combined.slice(0, MAX_FILES) });
   },

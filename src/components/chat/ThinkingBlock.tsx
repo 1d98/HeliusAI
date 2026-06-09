@@ -75,7 +75,11 @@ export function ThinkingBlock({ content, isStreaming }: ThinkingBlockProps) {
         aria-expanded={expanded}
       >
         {isStreaming ? (
-          <Loader2 size={12} className="animate-spin text-zinc-400" data-testid="thinking-spinner" />
+          <Loader2
+            size={12}
+            className="animate-spin text-zinc-400"
+            data-testid="thinking-spinner"
+          />
         ) : (
           <Brain size={12} className="text-zinc-400" />
         )}
@@ -106,7 +110,12 @@ export function ThinkingBlock({ content, isStreaming }: ThinkingBlockProps) {
           ref={bodyRef}
           className="px-3 py-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 max-h-48 overflow-y-auto whitespace-pre-wrap break-words"
         >
-          {content || (isStreaming ? <span className="text-zinc-400 italic" data-testid="thinking-starting">Starting…</span> : null)}
+          {content ||
+            (isStreaming ? (
+              <span className="text-zinc-400 italic" data-testid="thinking-starting">
+                Starting…
+              </span>
+            ) : null)}
           {isStreaming && <span className="streaming-cursor" aria-hidden="true" />}
         </div>
       )}

@@ -49,9 +49,9 @@ impl ToolRegistry {
     /// `"LIST-DIRECTORY"`, `"list directory"`, …) — see
     /// [`ToolRegistry::resolve_id`].
     pub async fn dispatch(&self, id_or_name: &str, args: Value) -> Result<ToolResult> {
-        let canonical_id = self.resolve_id(id_or_name).ok_or_else(|| {
-            AppError::NotFound(format!("tool '{id_or_name}' is not registered"))
-        })?;
+        let canonical_id = self
+            .resolve_id(id_or_name)
+            .ok_or_else(|| AppError::NotFound(format!("tool '{id_or_name}' is not registered")))?;
         let tool = self
             .get(&canonical_id)
             .expect("just resolved; tool must exist");
@@ -98,9 +98,7 @@ impl ToolRegistry {
 /// models tend to swap (` `, `-`, `_`). `"  List_Directory  "` and
 /// `"LIST-DIRECTORY"` both normalise to `"listdirectory"`.
 fn normalize_name(s: &str) -> String {
-    s.trim()
-        .to_lowercase()
-        .replace([' ', '-', '_'], "")
+    s.trim().to_lowercase().replace([' ', '-', '_'], "")
 }
 
 impl Default for ToolRegistry {
@@ -274,7 +272,10 @@ mod tests {
     fn resolve_id_finds_by_exact_id() {
         let r = ToolRegistry::new();
         r.register(Arc::new(DisplayNameTool));
-        assert_eq!(r.resolve_id("list_directory").as_deref(), Some("list_directory"));
+        assert_eq!(
+            r.resolve_id("list_directory").as_deref(),
+            Some("list_directory")
+        );
     }
 
     #[test]

@@ -17,10 +17,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import {
-  usePermissionsStore,
-  type PermissionScope,
-} from '@/features/tools/permissions-store';
+import { usePermissionsStore, type PermissionScope } from '@/features/tools/permissions-store';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
@@ -230,7 +227,11 @@ export function ToolsPermissions() {
                   {tool.id}
                 </span>
               </div>
-              <div className="flex gap-1" role="radiogroup" aria-label={`${tool.display_name} scope`}>
+              <div
+                className="flex gap-1"
+                role="radiogroup"
+                aria-label={`${tool.display_name} scope`}
+              >
                 {SCOPES.map((s) => {
                   const active = scope === s.value;
                   return (
@@ -239,9 +240,7 @@ export function ToolsPermissions() {
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      onClick={() =>
-                        setPendingChanges((prev) => ({ ...prev, [tool.id]: s.value }))
-                      }
+                      onClick={() => setPendingChanges((prev) => ({ ...prev, [tool.id]: s.value }))}
                       title={s.description}
                       data-testid={`tools-scope-${tool.id}-${s.value}`}
                       className={cn(

@@ -19,23 +19,32 @@ export function ModelLibrary() {
   const [isDragOver, setIsDragOver] = useState(false);
   const [scanMessage, setScanMessage] = useState<string | null>(null);
 
-  const handleScan = useCallback(async (extraPaths: string[] | null = null) => {
-    setScanMessage(t('models.scanning', 'Scanning…'));
-    try {
-      const result = await modelsApi.scanDir(extraPaths);
-      const added = result.added.length;
-      const failed = result.failed.length;
-      const parts: string[] = [];
-      if (added > 0) parts.push(t('models.scanAdded', { count: added }, '+{{count}} added'));
-      if (failed > 0) parts.push(t('models.scanFailed', { count: failed }, '{{count}} failed'));
-      if (parts.length === 0) parts.push(t('models.scanNoNew', 'No new models'));
-      setScanMessage(parts.join(' · '));
-      setTimeout(() => setScanMessage(null), 5000);
-    } catch (e) {
-      setScanMessage(t('models.scanError', { message: e instanceof Error ? e.message : String(e) }, 'Error: {{message}}'));
-      setTimeout(() => setScanMessage(null), 8000);
-    }
-  }, [t]);
+  const handleScan = useCallback(
+    async (extraPaths: string[] | null = null) => {
+      setScanMessage(t('models.scanning', 'Scanning…'));
+      try {
+        const result = await modelsApi.scanDir(extraPaths);
+        const added = result.added.length;
+        const failed = result.failed.length;
+        const parts: string[] = [];
+        if (added > 0) parts.push(t('models.scanAdded', { count: added }, '+{{count}} added'));
+        if (failed > 0) parts.push(t('models.scanFailed', { count: failed }, '{{count}} failed'));
+        if (parts.length === 0) parts.push(t('models.scanNoNew', 'No new models'));
+        setScanMessage(parts.join(' · '));
+        setTimeout(() => setScanMessage(null), 5000);
+      } catch (e) {
+        setScanMessage(
+          t(
+            'models.scanError',
+            { message: e instanceof Error ? e.message : String(e) },
+            'Error: {{message}}',
+          ),
+        );
+        setTimeout(() => setScanMessage(null), 8000);
+      }
+    },
+    [t],
+  );
 
   const onDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -64,7 +73,11 @@ export function ModelLibrary() {
   );
 
   if (isLoading) {
-    return <div className="p-4 text-zinc-500 dark:text-zinc-400 text-sm">{t('common.loading', 'Loading…')}</div>;
+    return (
+      <div className="p-4 text-zinc-500 dark:text-zinc-400 text-sm">
+        {t('common.loading', 'Loading…')}
+      </div>
+    );
   }
   if (error) {
     return (
@@ -113,9 +126,15 @@ export function ModelLibrary() {
 
       {!models || models.length === 0 ? (
         <div className="p-8 text-center text-zinc-500 dark:text-zinc-400">
-          <p className="mb-2 text-zinc-700 dark:text-zinc-300">{t('models.noModels', 'No models yet')}.</p>
+          <p className="mb-2 text-zinc-700 dark:text-zinc-300">
+            {t('models.noModels', 'No models yet')}.
+          </p>
           <p className="text-sm">
-            {t('models.dropOrBrowse', { ext: '.gguf', tab: t('models.browseHF', 'Browse Hugging Face') }, 'Drop {{ext}} files here, or switch to {{tab}} tab to download a model.')}
+            {t(
+              'models.dropOrBrowse',
+              { ext: '.gguf', tab: t('models.browseHF', 'Browse Hugging Face') },
+              'Drop {{ext}} files here, or switch to {{tab}} tab to download a model.',
+            )}
           </p>
         </div>
       ) : (

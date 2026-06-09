@@ -673,7 +673,6 @@ mod tests {
         assert!(guard.is_none(), "current must be drained after stop_all");
     }
 
-
     #[test]
     fn start_options_default_targets_metal_safe_batch() {
         // Metal-фикс: дефолтный batch_size и gpu_layers должны быть
@@ -948,7 +947,10 @@ mod tests {
 
         // Slot is drained.
         let guard = manager.current.blocking_lock();
-        assert!(guard.is_none(), "current must be drained after stop_all_blocking");
+        assert!(
+            guard.is_none(),
+            "current must be drained after stop_all_blocking"
+        );
         drop(guard);
 
         // The long-lived subprocess is gone.

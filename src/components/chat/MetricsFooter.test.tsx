@@ -5,7 +5,6 @@ import { MetricsFooter } from './MetricsFooter';
 
 import type { ChatMetrics } from '@/features/chat/types';
 
-
 const baseMetrics: ChatMetrics = {
   prompt_tokens: 100,
   completion_tokens: 50,
@@ -31,11 +30,7 @@ describe('MetricsFooter', () => {
   });
 
   it('hides prompt section when prompt_tokens = 0', () => {
-    render(
-      <MetricsFooter
-        metrics={{ ...baseMetrics, prompt_tokens: 0 }}
-      />,
-    );
+    render(<MetricsFooter metrics={{ ...baseMetrics, prompt_tokens: 0 }} />);
     expect(screen.queryByText('prompt')).not.toBeInTheDocument();
   });
 
@@ -51,12 +46,7 @@ describe('MetricsFooter', () => {
   });
 
   it('estimates prompt tokens from promptChars when prompt_tokens is 0', () => {
-    render(
-      <MetricsFooter
-        metrics={{ ...baseMetrics, prompt_tokens: 0 }}
-        promptChars={400}
-      />,
-    );
+    render(<MetricsFooter metrics={{ ...baseMetrics, prompt_tokens: 0 }} promptChars={400} />);
     // 400 / 4 = 100, with "~" prefix
     expect(screen.getByText('~100')).toBeInTheDocument();
   });

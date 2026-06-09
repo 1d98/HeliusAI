@@ -30,8 +30,7 @@ export const useOnboardingStore = create<OnboardingState>()(
           set({ currentStep: n });
         }
       },
-      prev: () =>
-        set((s) => ({ currentStep: Math.max(0, s.currentStep - 1) })),
+      prev: () => set((s) => ({ currentStep: Math.max(0, s.currentStep - 1) })),
       skip: () => set({ completed: true, currentStep: TOTAL_ONBOARDING_STEPS }),
       reset: () => set({ completed: false, currentStep: 0 }),
     }),

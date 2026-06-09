@@ -70,12 +70,7 @@ export const modelsApi = {
   list: () => invoke<LocalModel[]>('list_local_models'),
   get: (id: string) => invoke<LocalModel | null>('get_local_model', { id }),
   delete: (id: string) => invoke<void>('delete_local_model', { id }),
-  register: (
-    providerId: string,
-    hfRepo: string | null,
-    hfFile: string | null,
-    filePath: string,
-  ) =>
+  register: (providerId: string, hfRepo: string | null, hfFile: string | null, filePath: string) =>
     invoke<LocalModel>('register_model', {
       providerId,
       hfRepo,
@@ -125,8 +120,6 @@ export const downloadApi = {
   status: (id: string) => invoke<DownloadStatus | null>('download_status', { id }),
 };
 
-export function onDownloadProgress(
-  handler: (status: DownloadStatus) => void,
-): Promise<UnlistenFn> {
+export function onDownloadProgress(handler: (status: DownloadStatus) => void): Promise<UnlistenFn> {
   return listen<DownloadStatus>('download://progress', (e) => handler(e.payload));
 }

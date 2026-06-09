@@ -8,7 +8,6 @@ import type { ChatMetrics } from './types';
 
 import { type ChatMessage } from '@/features/sessions/api';
 
-
 // Re-export the public type so existing callers don't have to update
 // their import paths.
 export type { ChatUsage, ToolResultItem, ChatMetrics };

@@ -65,9 +65,7 @@ pub fn run() {
                     // `McpClient` and publishes their tools into the
                     // shared `tool_registry`. Created here so the app
                     // state holds an `Arc<McpManager>` from boot.
-                    let mcp_manager = std::sync::Arc::new(
-                        mcp::McpManager::new(pool.clone()),
-                    );
+                    let mcp_manager = std::sync::Arc::new(mcp::McpManager::new(pool.clone()));
 
                     let app_state = state::AppState::new_with_sidecar(
                         pool.clone(),
@@ -119,18 +117,13 @@ pub fn run() {
                 .state::<std::sync::Arc<sidecar::manager::SidecarManager>>()
                 .inner()
                 .clone();
-            let mcp_for_cleanup = handle
-                .state::<state::AppState>()
-                .mcp
-                .clone();
+            let mcp_for_cleanup = handle.state::<state::AppState>().mcp.clone();
             for (_label, window) in app.webview_windows() {
                 let sm = sidecar_for_cleanup.clone();
                 let mcp = mcp_for_cleanup.clone();
                 window.on_window_event(move |event| {
                     if let tauri::WindowEvent::CloseRequested { .. } = event {
-                        tracing::info!(
-                            "window CloseRequested: stopping MCP servers and sidecar"
-                        );
+                        tracing::info!("window CloseRequested: stopping MCP servers and sidecar");
                         // MCP first — their stdio subprocesses are
                         // independent of the llama-server sidecar.
                         // Disconnecting them ensures the chat loop
@@ -263,7 +256,9 @@ pub fn run() {
                             })
                             .ok();
                     }
-                    if let Some(sm) = app.try_state::<std::sync::Arc<sidecar::manager::SidecarManager>>() {
+                    if let Some(sm) =
+                        app.try_state::<std::sync::Arc<sidecar::manager::SidecarManager>>()
+                    {
                         if let Err(e) = sm.stop_all_blocking() {
                             tracing::warn!("stop_all_blocking on app exit failed: {e}");
                         } else {

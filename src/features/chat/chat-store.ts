@@ -26,7 +26,6 @@ import { useShallow } from 'zustand/react/shallow';
 import type { ChatMetrics } from './types';
 import type { ChatMessage } from '@/features/sessions/api';
 
-
 export interface ChatUsage {
   prompt_tokens: number;
   completion_tokens: number;
@@ -154,10 +153,8 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
     case 'LOADING':
       return { ...state, loadingState: action.state };
     case 'DONE': {
-      const thinking =
-        action.message.thinking ?? (state.streamingThinking || undefined);
-      const metrics =
-        action.message.metrics ?? (state.streamingMetrics ?? undefined);
+      const thinking = action.message.thinking ?? (state.streamingThinking || undefined);
+      const metrics = action.message.metrics ?? state.streamingMetrics ?? undefined;
       const assistantMsg: ChatMessage = {
         id: action.message.id,
         role: 'assistant',
@@ -188,14 +185,9 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       // thinking as a final assistant error bubble so the user can
       // see what came through before the failure.
       let nextMessages = state.messages;
-      if (
-        state.status === 'streaming' &&
-        (state.streamingContent || state.streamingThinking)
-      ) {
+      if (state.status === 'streaming' && (state.streamingContent || state.streamingThinking)) {
         const assistantMsg: ChatMessage = {
-          id: `assistant-err-${Date.now()}-${Math.random()
-            .toString(36)
-            .slice(2, 8)}`,
+          id: `assistant-err-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           role: 'assistant',
           content: state.streamingContent,
           created_at: Date.now() / 1000,

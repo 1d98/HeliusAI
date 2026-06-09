@@ -70,9 +70,7 @@ describe('ThinkingBlock', () => {
   });
 
   it('body has max-h-48 and overflow-y-auto', () => {
-    const { container } = render(
-      <ThinkingBlock content="some content" isStreaming={false} />,
-    );
+    const { container } = render(<ThinkingBlock content="some content" isStreaming={false} />);
     const body = container.querySelector('.max-h-48');
     expect(body).not.toBeNull();
     expect(body).toHaveClass('overflow-y-auto');

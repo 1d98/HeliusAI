@@ -19,9 +19,7 @@ export default function ModelsRoute() {
     <div className="h-full overflow-y-auto p-6 max-w-5xl mx-auto text-zinc-900 dark:text-zinc-100">
       <header className="mb-4">
         <h1 className="text-2xl font-semibold">{t('models.title')}</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-          {t('models.subtitle')}
-        </p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">{t('models.subtitle')}</p>
       </header>
 
       <nav

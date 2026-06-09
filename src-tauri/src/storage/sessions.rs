@@ -482,8 +482,10 @@ mod tests {
         let new_sess = create(&pool, "New", "llamacpp-local", "m", None)
             .await
             .unwrap();
-        assert_eq!(new_sess.created_at, new_sess.updated_at,
-            "a brand-new session must have created_at == updated_at");
+        assert_eq!(
+            new_sess.created_at, new_sess.updated_at,
+            "a brand-new session must have created_at == updated_at"
+        );
 
         // The pre-existing row's `updated_at` must not have been
         // touched. We re-fetch to make sure no implicit UPDATE

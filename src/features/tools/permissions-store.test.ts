@@ -78,9 +78,7 @@ describe('usePermissionsStore', () => {
       permissions: [{ tool_id: 'datetime', scope: 'deny', constraints: null }],
       loaded: true,
     });
-    vi.mocked(invoke)
-      .mockResolvedValueOnce(undefined)
-      .mockResolvedValueOnce([]);
+    vi.mocked(invoke).mockResolvedValueOnce(undefined).mockResolvedValueOnce([]);
 
     await usePermissionsStore.getState().remove('datetime');
 
@@ -93,9 +91,7 @@ describe('usePermissionsStore', () => {
       permissions: [{ tool_id: 'read_file', scope: 'always', constraints: null }],
       loaded: true,
     });
-    vi.mocked(invoke)
-      .mockResolvedValueOnce(undefined)
-      .mockResolvedValueOnce([]);
+    vi.mocked(invoke).mockResolvedValueOnce(undefined).mockResolvedValueOnce([]);
 
     await usePermissionsStore.getState().resetAll();
 

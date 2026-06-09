@@ -114,12 +114,9 @@ export function MessageList({
   // visible, even before the first content / thinking chunk
   // arrives. Otherwise the UI looks frozen for several seconds
   // while the model is loading and reasoning.
-  const showStreamingBubble =
-    !!isStreaming || !!streamingContent || !!streamingThinking;
+  const showStreamingBubble = !!isStreaming || !!streamingContent || !!streamingThinking;
 
-  const streamingToolNames = (toolResults ?? [])
-    .map((r) => r.name)
-    .filter((n): n is string => !!n);
+  const streamingToolNames = (toolResults ?? []).map((r) => r.name).filter((n): n is string => !!n);
 
   return (
     <div ref={containerRef} className="flex-1 overflow-y-auto p-4 space-y-1">

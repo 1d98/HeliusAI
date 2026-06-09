@@ -106,11 +106,7 @@ describe('OllamaSettings', () => {
     render(<OllamaSettings />);
     const select = screen.getByTestId('ollama-think-mode') as HTMLSelectElement;
     expect(select.options).toHaveLength(3);
-    expect(Array.from(select.options).map((o) => o.value)).toEqual([
-      'auto',
-      'on',
-      'off',
-    ]);
+    expect(Array.from(select.options).map((o) => o.value)).toEqual(['auto', 'on', 'off']);
     fireEvent.change(select, { target: { value: 'on' } });
     expect(select.value).toBe('on');
   });
@@ -133,8 +129,6 @@ describe('OllamaSettings', () => {
       const url = screen.getByTestId('ollama-base-url') as HTMLInputElement;
       expect(url.value).toBe('http://localhost:11434');
     });
-    expect(
-      screen.queryByTestId('ollama-base-url-error'),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ollama-base-url-error')).not.toBeInTheDocument();
   });
 });

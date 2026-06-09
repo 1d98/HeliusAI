@@ -127,12 +127,10 @@ describe('SidecarSettings', () => {
       const ctx = screen.getByTestId('sidecar-context-size') as HTMLInputElement;
       expect(ctx.value).toBe(String(DEFAULT_SIDECAR_SETTINGS.context_size));
     });
-    expect(
-      screen.queryByText(/at least 128/),
-    ).not.toBeInTheDocument();
-    expect(
-      (screen.getByTestId('sidecar-gpu-layers') as HTMLInputElement).value,
-    ).toBe(String(DEFAULT_SIDECAR_SETTINGS.gpu_layers));
+    expect(screen.queryByText(/at least 128/)).not.toBeInTheDocument();
+    expect((screen.getByTestId('sidecar-gpu-layers') as HTMLInputElement).value).toBe(
+      String(DEFAULT_SIDECAR_SETTINGS.gpu_layers),
+    );
   });
 
   test('info banner describes chat-driven auto-start', () => {
@@ -141,9 +139,7 @@ describe('SidecarSettings', () => {
     // `chat_stream` on the backend, so the banner must describe
     // that instead.
     render(<SidecarSettings />);
-    expect(
-      screen.getByText(/automatically when you send a message/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/automatically when you send a message/i)).toBeInTheDocument();
     expect(screen.queryByText(/Save & restart/i)).not.toBeInTheDocument();
   });
 
@@ -209,9 +205,7 @@ describe('SidecarSettings', () => {
     // remain on the user's typed value, not snap back to 8192.
     useSidecarSettings.setState((s) => ({ ...s }));
     await waitFor(() => {
-      expect(
-        (screen.getByTestId('sidecar-context-size') as HTMLInputElement).value,
-      ).toBe('12345');
+      expect((screen.getByTestId('sidecar-context-size') as HTMLInputElement).value).toBe('12345');
     });
   });
 });

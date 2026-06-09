@@ -887,11 +887,7 @@ async fn execute_tool_call(
             true,
         ),
         ApprovalDecision::Once | ApprovalDecision::Always => {
-            match state
-                .tools
-                .dispatch(&canonical_id, tc.args.clone())
-                .await
-            {
+            match state.tools.dispatch(&canonical_id, tc.args.clone()).await {
                 Ok(ToolOutput { content, is_error }) => (content, is_error),
                 Err(e) => (serde_json::json!({ "error": format!("{e}") }), true),
             }
@@ -2404,7 +2400,10 @@ mod tests {
 
         // 3) The dispatch path accepts the canonical id directly
         //    and executes the tool.
-        let result = registry.dispatch(&canonical, tc.args.clone()).await.unwrap();
+        let result = registry
+            .dispatch(&canonical, tc.args.clone())
+            .await
+            .unwrap();
         assert!(!result.is_error, "always-allowed tool must execute");
     }
 

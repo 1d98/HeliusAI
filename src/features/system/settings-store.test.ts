@@ -54,48 +54,32 @@ describe('settings-store', () => {
   test('setTheme("dark") applies theme-dark class to <html>', () => {
     useSettingsStore.getState().setTheme('dark');
     expect(document.documentElement.classList.contains('theme-dark')).toBe(true);
-    expect(document.documentElement.classList.contains('theme-light')).toBe(
-      false,
-    );
+    expect(document.documentElement.classList.contains('theme-light')).toBe(false);
   });
 
   test('setTheme("light") applies theme-light class to <html>', () => {
     useSettingsStore.getState().setTheme('light');
-    expect(document.documentElement.classList.contains('theme-light')).toBe(
-      true,
-    );
-    expect(document.documentElement.classList.contains('theme-dark')).toBe(
-      false,
-    );
+    expect(document.documentElement.classList.contains('theme-light')).toBe(true);
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(false);
   });
 
   test('switching between themes removes the previous class', () => {
     useSettingsStore.getState().setTheme('dark');
     expect(document.documentElement.classList.contains('theme-dark')).toBe(true);
     useSettingsStore.getState().setTheme('light');
-    expect(document.documentElement.classList.contains('theme-dark')).toBe(
-      false,
-    );
-    expect(document.documentElement.classList.contains('theme-light')).toBe(
-      true,
-    );
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(false);
+    expect(document.documentElement.classList.contains('theme-light')).toBe(true);
   });
 
   test('light theme applies theme-light class to <html>', () => {
     document.documentElement.className = '';
     useSettingsStore.getState().setTheme('light');
-    expect(document.documentElement.classList.contains('theme-light')).toBe(
-      true,
-    );
-    expect(document.documentElement.classList.contains('theme-dark')).toBe(
-      false,
-    );
+    expect(document.documentElement.classList.contains('theme-light')).toBe(true);
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(false);
   });
 
   test('dark theme applies theme-dark class to <html>', () => {
     useSettingsStore.getState().setTheme('dark');
-    expect(document.documentElement.classList.contains('theme-dark')).toBe(
-      true,
-    );
+    expect(document.documentElement.classList.contains('theme-dark')).toBe(true);
   });
 });

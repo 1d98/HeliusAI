@@ -26,9 +26,7 @@ export function AttachmentChips() {
           >
             {f.name}
           </span>
-          <span className="text-zinc-500 dark:text-zinc-400 font-mono">
-            {formatSize(f.size)}
-          </span>
+          <span className="text-zinc-500 dark:text-zinc-400 font-mono">{formatSize(f.size)}</span>
           <button
             type="button"
             onClick={() => remove(f.id)}

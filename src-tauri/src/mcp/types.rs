@@ -75,13 +75,18 @@ pub struct McpCallResult {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]
 pub enum McpContent {
-    Text { text: String },
+    Text {
+        text: String,
+    },
     Image {
         data: String,
         #[serde(rename = "mimeType")]
         mime_type: String,
     },
-    Resource { uri: String, text: Option<String> },
+    Resource {
+        uri: String,
+        text: Option<String>,
+    },
 }
 
 /// JSON-RPC 2.0 envelope.
@@ -200,7 +205,9 @@ mod tests {
         let s = serde_json::to_string(&cfg).unwrap();
         let back: McpServerConfig = serde_json::from_str(&s).unwrap();
         match back {
-            McpServerConfig::Stdio { command, args, cwd, .. } => {
+            McpServerConfig::Stdio {
+                command, args, cwd, ..
+            } => {
                 assert_eq!(command, "npx");
                 assert_eq!(args, vec!["-y", "@mcp/server"]);
                 assert_eq!(cwd, Some(PathBuf::from("/tmp")));

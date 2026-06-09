@@ -110,15 +110,9 @@ export function ExportButton({ sessionId, sessionTitle, disabled }: Props) {
             >
               <span className="flex items-center gap-2 w-full">
                 <span className="text-sm font-medium">{opt.label}</span>
-                <Check
-                  size={12}
-                  className="text-transparent ml-auto shrink-0"
-                  aria-hidden
-                />
+                <Check size={12} className="text-transparent ml-auto shrink-0" aria-hidden />
               </span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                {opt.description}
-              </span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">{opt.description}</span>
             </button>
           ))}
         </div>

@@ -28,7 +28,7 @@
 
   --color-status-ready: oklch(0.65 0.18 145);
   --color-status-starting: oklch(0.75 0.15 80);
-  --color-status-error: oklch(0.60 0.22 25);
+  --color-status-error: oklch(0.6 0.22 25);
   --color-status-idle: oklch(0.55 0.02 270);
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

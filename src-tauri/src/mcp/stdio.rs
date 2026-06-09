@@ -63,24 +63,24 @@ impl StdioTransport {
             cmd.current_dir(dir);
         }
         let mut child = cmd.spawn().map_err(|e| {
-            AppError::Internal(format!(
-                "failed to spawn MCP server `{command}`: {e}"
-            ))
+            AppError::Internal(format!("failed to spawn MCP server `{command}`: {e}"))
         })?;
-        let stdin = child.stdin.take().ok_or_else(|| {
-            AppError::Internal("MCP subprocess stdin not piped".into())
-        })?;
-        let stdout = child.stdout.take().ok_or_else(|| {
-            AppError::Internal("MCP subprocess stdout not piped".into())
-        })?;
-        let stderr = child.stderr.take().ok_or_else(|| {
-            AppError::Internal("MCP subprocess stderr not piped".into())
-        })?;
+        let stdin = child
+            .stdin
+            .take()
+            .ok_or_else(|| AppError::Internal("MCP subprocess stdin not piped".into()))?;
+        let stdout = child
+            .stdout
+            .take()
+            .ok_or_else(|| AppError::Internal("MCP subprocess stdout not piped".into()))?;
+        let stderr = child
+            .stderr
+            .take()
+            .ok_or_else(|| AppError::Internal("MCP subprocess stderr not piped".into()))?;
 
         let pending: Arc<Mutex<HashMap<u64, oneshot::Sender<JsonRpcResponse>>>> =
             Arc::new(Mutex::new(HashMap::new()));
-        let stderr_buffer: Arc<Mutex<Vec<String>>> =
-            Arc::new(Mutex::new(Vec::new()));
+        let stderr_buffer: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
 
         // Spawn the stdout reader: reads line-delimited JSON, parses
         // each as JsonRpcResponse, and routes to the pending
@@ -208,9 +208,9 @@ impl StdioTransport {
 impl Transport for StdioTransport {
     async fn send(&self, msg: &str) -> Result<()> {
         let mut stdin_guard = self.stdin.lock().await;
-        let stdin = stdin_guard.as_mut().ok_or_else(|| {
-            AppError::Internal("MCP stdin already closed".into())
-        })?;
+        let stdin = stdin_guard
+            .as_mut()
+            .ok_or_else(|| AppError::Internal("MCP stdin already closed".into()))?;
         stdin
             .write_all(msg.as_bytes())
             .await
@@ -279,11 +279,7 @@ impl Transport for StdioTransport {
         // Wait up to 5s for graceful exit, then kill.
         let mut child_guard = self.child.lock().await;
         if let Some(mut child) = child_guard.take() {
-            let _ = tokio::time::timeout(
-                std::time::Duration::from_secs(5),
-                child.wait(),
-            )
-            .await;
+            let _ = tokio::time::timeout(std::time::Duration::from_secs(5), child.wait()).await;
             // Force-kill if still alive.
             let _ = child.start_kill();
             let _ = child.wait().await;
@@ -356,10 +352,8 @@ mod tests {
         let recv8 = transport.recv_for(8);
         // Now send both requests; the reader routes each to the
         // correct pending entry by id.
-        let msg1 = serde_json::json!({"jsonrpc":"2.0","id":7,"method":"a","params":{}})
-            .to_string();
-        let msg2 = serde_json::json!({"jsonrpc":"2.0","id":8,"method":"b","params":{}})
-            .to_string();
+        let msg1 = serde_json::json!({"jsonrpc":"2.0","id":7,"method":"a","params":{}}).to_string();
+        let msg2 = serde_json::json!({"jsonrpc":"2.0","id":8,"method":"b","params":{}}).to_string();
         transport.send(&msg1).await.expect("send 7");
         transport.send(&msg2).await.expect("send 8");
         let r7 = recv7.await.expect("recv 7");
@@ -393,13 +387,10 @@ mod tests {
         // the call returns an Err and the stderr diagnostics are
         // included. To keep the test fast we just assert error
         // shape and let the 30s be the upper bound.
-        let _ = tokio::time::timeout(
-            Duration::from_secs(35),
-            transport.recv_for(999),
-        )
-        .await
-        .expect("transport.recv_for itself should finish within 35s")
-        .unwrap_err();
+        let _ = tokio::time::timeout(Duration::from_secs(35), transport.recv_for(999))
+            .await
+            .expect("transport.recv_for itself should finish within 35s")
+            .unwrap_err();
         assert!(
             start.elapsed() < Duration::from_secs(35),
             "recv_for ran too long: {:?}",
@@ -422,14 +413,9 @@ mod tests {
 
     #[tokio::test]
     async fn stdio_transport_close_kills_subprocess() {
-        let transport = StdioTransport::spawn(
-            "sleep",
-            &["100".to_string()],
-            HashMap::new(),
-            None,
-        )
-        .await
-        .expect("spawn sleep");
+        let transport = StdioTransport::spawn("sleep", &["100".to_string()], HashMap::new(), None)
+            .await
+            .expect("spawn sleep");
         let start = Instant::now();
         transport.close().await.expect("close");
         assert!(
@@ -445,14 +431,10 @@ mod tests {
         // the transport is dropped. We verify by reaping the pid
         // ourselves.
         let pid = {
-            let transport = StdioTransport::spawn(
-                "sleep",
-                &["100".to_string()],
-                HashMap::new(),
-                None,
-            )
-            .await
-            .expect("spawn sleep");
+            let transport =
+                StdioTransport::spawn("sleep", &["100".to_string()], HashMap::new(), None)
+                    .await
+                    .expect("spawn sleep");
             let guard = transport.child.lock().await;
             let child = guard.as_ref().expect("child present");
             child.id().expect("child has pid")

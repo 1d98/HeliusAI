@@ -67,10 +67,7 @@ impl Tool for FindFilesTool {
             .get("name_pattern")
             .and_then(|v| v.as_str())
             .ok_or_else(|| AppError::Invalid("missing argument 'name_pattern'".into()))?;
-        let max_depth = args
-            .get("max_depth")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(10) as usize;
+        let max_depth = args.get("max_depth").and_then(|v| v.as_u64()).unwrap_or(10) as usize;
         let max_results = args
             .get("max_results")
             .and_then(|v| v.as_u64())
@@ -133,8 +130,12 @@ mod tests {
     #[tokio::test]
     async fn find_files_finds_matching_names() {
         let dir = tempdir().unwrap();
-        tokio::fs::write(dir.path().join("alpha.txt"), "x").await.unwrap();
-        tokio::fs::write(dir.path().join("beta.txt"), "x").await.unwrap();
+        tokio::fs::write(dir.path().join("alpha.txt"), "x")
+            .await
+            .unwrap();
+        tokio::fs::write(dir.path().join("beta.txt"), "x")
+            .await
+            .unwrap();
         tokio::fs::create_dir(dir.path().join("sub")).await.unwrap();
         tokio::fs::write(dir.path().join("sub/alpha-2.txt"), "x")
             .await
@@ -159,13 +160,21 @@ mod tests {
     #[tokio::test]
     async fn find_files_skips_node_modules_and_git() {
         let dir = tempdir().unwrap();
-        tokio::fs::create_dir(dir.path().join("node_modules")).await.unwrap();
+        tokio::fs::create_dir(dir.path().join("node_modules"))
+            .await
+            .unwrap();
         tokio::fs::write(dir.path().join("node_modules/big.txt"), "x")
             .await
             .unwrap();
-        tokio::fs::create_dir(dir.path().join(".git")).await.unwrap();
-        tokio::fs::write(dir.path().join(".git/config"), "x").await.unwrap();
-        tokio::fs::write(dir.path().join("visible.txt"), "x").await.unwrap();
+        tokio::fs::create_dir(dir.path().join(".git"))
+            .await
+            .unwrap();
+        tokio::fs::write(dir.path().join(".git/config"), "x")
+            .await
+            .unwrap();
+        tokio::fs::write(dir.path().join("visible.txt"), "x")
+            .await
+            .unwrap();
         let tool = FindFilesTool::new();
         let res = tool
             .execute(json!({

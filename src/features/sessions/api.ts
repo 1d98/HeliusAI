@@ -29,26 +29,19 @@ export interface ChatMessage {
 }
 
 export const sessionsApi = {
-  list: (includeArchived = false) =>
-    invoke<Session[]>('list_sessions', { includeArchived }),
+  list: (includeArchived = false) => invoke<Session[]>('list_sessions', { includeArchived }),
   get: (id: string) => invoke<Session | null>('get_session', { id }),
   create: (title: string, providerId: string, modelId: string, systemPrompt?: string) =>
     invoke<Session>('create_session', { title, providerId, modelId, systemPrompt }),
   update: (id: string, title?: string, systemPrompt?: string) =>
     invoke<void>('update_session', { id, title, systemPrompt }),
   pin: (id: string, pinned: boolean) => invoke<void>('pin_session', { id, pinned }),
-  archive: (id: string, archived: boolean) =>
-    invoke<void>('archive_session', { id, archived }),
+  archive: (id: string, archived: boolean) => invoke<void>('archive_session', { id, archived }),
   delete: (id: string) => invoke<void>('delete_session', { id }),
-  listMessages: (sessionId: string) =>
-    invoke<ChatMessage[]>('list_messages', { sessionId }),
+  listMessages: (sessionId: string) => invoke<ChatMessage[]>('list_messages', { sessionId }),
   appendMessage: (sessionId: string, message: ChatMessage) =>
     invoke<void>('append_message', { sessionId, message }),
-  export: (
-    sessionId: string,
-    format: 'markdown' | 'json',
-    suggestedFilename?: string,
-  ) =>
+  export: (sessionId: string, format: 'markdown' | 'json', suggestedFilename?: string) =>
     invoke<{ path: string; bytes_written: number } | null>('export_session', {
       request: {
         session_id: sessionId,

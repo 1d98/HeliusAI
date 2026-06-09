@@ -44,12 +44,8 @@ function mergeParsed(parsed: unknown): SidecarSettings {
     context_size: isFiniteNumber(r.context_size)
       ? r.context_size
       : DEFAULT_SIDECAR_SETTINGS.context_size,
-    gpu_layers: isFiniteNumber(r.gpu_layers)
-      ? r.gpu_layers
-      : DEFAULT_SIDECAR_SETTINGS.gpu_layers,
-    batch_size: isFiniteNumber(r.batch_size)
-      ? r.batch_size
-      : DEFAULT_SIDECAR_SETTINGS.batch_size,
+    gpu_layers: isFiniteNumber(r.gpu_layers) ? r.gpu_layers : DEFAULT_SIDECAR_SETTINGS.gpu_layers,
+    batch_size: isFiniteNumber(r.batch_size) ? r.batch_size : DEFAULT_SIDECAR_SETTINGS.batch_size,
     threads: isFiniteNumber(r.threads) ? r.threads : DEFAULT_SIDECAR_SETTINGS.threads,
     extra_args:
       typeof r.extra_args === 'string' ? r.extra_args : DEFAULT_SIDECAR_SETTINGS.extra_args,

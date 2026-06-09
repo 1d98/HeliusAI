@@ -61,7 +61,10 @@ function StatusDot({ status }: { status: 'error' | 'ready' | 'starting' | 'idle'
   return (
     <span
       aria-hidden
-      className={cn('inline-block w-1.5 h-1.5 rounded-full shrink-0', isAnimating && 'animate-pulse')}
+      className={cn(
+        'inline-block w-1.5 h-1.5 rounded-full shrink-0',
+        isAnimating && 'animate-pulse',
+      )}
       style={{ background: color }}
     />
   );
@@ -72,7 +75,10 @@ function StatusLabel({ k }: { k: 'error' | 'ready' | 'starting' | 'idle' }) {
   return <span>{t(STATUS_KEY[k])}</span>;
 }
 
-const STATUS_KEY: Record<'error' | 'ready' | 'starting' | 'idle', 'sidecar.error' | 'sidecar.ready' | 'sidecar.starting' | 'sidecar.idle'> = {
+const STATUS_KEY: Record<
+  'error' | 'ready' | 'starting' | 'idle',
+  'sidecar.error' | 'sidecar.ready' | 'sidecar.starting' | 'sidecar.idle'
+> = {
   error: 'sidecar.error',
   ready: 'sidecar.ready',
   starting: 'sidecar.starting',
@@ -161,11 +167,7 @@ function ModelPicker({
         )}
       >
         {showStatus && status && (
-          <span
-            className="shrink-0"
-            data-testid="sidecar-status"
-            data-status={status}
-          >
+          <span className="shrink-0" data-testid="sidecar-status" data-status={status}>
             <StatusDot status={status} />
           </span>
         )}
@@ -303,7 +305,11 @@ function OverflowMenu() {
     };
   }, [open]);
 
-  const themes: { value: Theme; label: string; icon: ComponentType<{ size?: number; className?: string }> }[] = [
+  const themes: {
+    value: Theme;
+    label: string;
+    icon: ComponentType<{ size?: number; className?: string }>;
+  }[] = [
     { value: 'light', label: t('theme.light'), icon: Sun },
     { value: 'dark', label: t('theme.dark'), icon: Moon },
     { value: 'system', label: t('theme.system'), icon: Monitor },
@@ -475,7 +481,14 @@ export function AppHeader() {
       setIsStarting(next.state === 'starting');
       setSidecarError(next.state === 'failed' ? 'Sidecar failed' : null);
       if (next.state === 'ready') {
-        toast.success(t('sidecar.ready', 'Ready'), t('sidecar.readyOnPort', { value: String(next.port) }, `Model loaded on port ${next.port}`));
+        toast.success(
+          t('sidecar.ready', 'Ready'),
+          t(
+            'sidecar.readyOnPort',
+            { value: String(next.port) },
+            `Model loaded on port ${next.port}`,
+          ),
+        );
       } else if (next.state === 'failed') {
         toast.error(t('sidecar.failed', 'Sidecar failed'), t('common.error', 'Error'));
       } else if (next.state === 'stopped') {
@@ -650,7 +663,7 @@ export function AppHeader() {
           data-status={dotKey}
           title={
             dotKey === 'error'
-              ? sidecarError ?? t('sidecar.error')
+              ? (sidecarError ?? t('sidecar.error'))
               : sidecar?.port
                 ? `${t('sidecar.ready', 'Ready')} · ${sidecar.port}`
                 : t(STATUS_KEY[dotKey])
@@ -685,14 +698,14 @@ export function AppHeader() {
           onClick={toggleSidebar}
           data-testid="toggle-sidebar"
           aria-label={sidebarVisible ? t('tt.hideSidebar') : t('tt.showSidebar')}
-          title={
-            sidebarVisible
-              ? `${t('tt.hideSidebar')} (⌘/)`
-              : `${t('tt.showSidebar')} (⌘/)`
-          }
+          title={sidebarVisible ? `${t('tt.hideSidebar')} (⌘/)` : `${t('tt.showSidebar')} (⌘/)`}
           className="h-8 w-8 inline-flex items-center justify-center rounded-md text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-300 dark:focus:ring-zinc-700"
         >
-          {sidebarVisible ? <PanelLeftClose size={16} aria-hidden /> : <PanelLeftOpen size={16} aria-hidden />}
+          {sidebarVisible ? (
+            <PanelLeftClose size={16} aria-hidden />
+          ) : (
+            <PanelLeftOpen size={16} aria-hidden />
+          )}
         </button>
 
         <button

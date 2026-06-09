@@ -20,6 +20,8 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Tell pnpm to skip the interactive "remove node_modules" prompt on CI.
+  CI: 'true'
 
 jobs:
   lint:
@@ -30,16 +32,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'pnpm'
 
-      - name: Install pnpm
-        run: npm install -g pnpm@9
-
-      - name: Setup pnpm cache
+      - name: Setup pnpm store cache
         uses: actions/cache@v4
         with:
           path: ~/.local/share/pnpm/store
@@ -73,15 +77,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'pnpm'
 
-      - name: Install pnpm
-        run: npm install -g pnpm@9
-
-      - name: Setup pnpm cache
+      - name: Setup pnpm store cache
         uses: actions/cache@v4
         with:
           path: ~/.local/share/pnpm/store
@@ -129,6 +136,28 @@ jobs:
             file \
             libxdo-dev
 
+      - name: Install pnpm (for Tauri frontend)
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Setup pnpm store cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -144,13 +173,6 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('src-tauri/Cargo.lock', 'src-tauri/Cargo.toml') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
-
-      - name: Cache cargo index (sccache fallback)
-        if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: src-tauri -> target
-          shared-key: ${{ runner.os }}-rust-cache
 
       - name: cargo fmt
         working-directory: src-tauri

@@ -1,20 +1,8 @@
-import {
-  Check,
-  Download,
-  Loader,
-  Pause,
-  Play,
-  X,
-  AlertCircle,
-} from 'lucide-react';
+import { Check, Download, Loader, Pause, Play, X, AlertCircle } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { useDownloadProgressStore } from '@/features/models/download-progress-store';
-import {
-  useCancelDownload,
-  usePauseDownload,
-  useResumeDownload,
-} from '@/features/models/queries';
+import { useCancelDownload, usePauseDownload, useResumeDownload } from '@/features/models/queries';
 
 function formatBytes(bytes: number): string {
   if (bytes <= 0) return '0 B';
@@ -52,7 +40,10 @@ export function DownloadProgress() {
   const cancel = useCancelDownload();
 
   if (entries.size === 0) {
-    if (typeof window !== 'undefined' && (window as unknown as { __heliusDebug?: boolean }).__heliusDebug) {
+    if (
+      typeof window !== 'undefined' &&
+      (window as unknown as { __heliusDebug?: boolean }).__heliusDebug
+    ) {
       return (
         <div className="fixed bottom-4 right-4 w-72 p-3 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg z-50 text-xs text-zinc-500 dark:text-zinc-400">
           Downloads · 0
@@ -101,9 +92,15 @@ export function DownloadProgress() {
                           : s.state;
           const displayName = s.file ?? s.id.split('/').pop() ?? s.id;
           return (
-            <div key={s.id} className="p-2.5 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition">
+            <div
+              key={s.id}
+              className="p-2.5 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition"
+            >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-medium truncate flex-1 text-zinc-900 dark:text-zinc-100" title={s.id}>
+                <span
+                  className="text-sm font-medium truncate flex-1 text-zinc-900 dark:text-zinc-100"
+                  title={s.id}
+                >
                   {displayName}
                 </span>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400 shrink-0 flex items-center gap-1">

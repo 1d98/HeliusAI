@@ -23,12 +23,14 @@
 ### Linux
 
 **AppImage (универсальный):**
+
 ```bash
 chmod +x HeliusAI_x.y.z_amd64.AppImage
 ./HeliusAI_x.y.z_amd64.AppImage
 ```
 
 **Debian / Ubuntu:**
+
 ```bash
 sudo dpkg -i heliusai_x.y.z_amd64.deb
 sudo apt install -f    # подтянуть зависимости, если попросит
@@ -36,6 +38,7 @@ heliusai
 ```
 
 **Fedora / RHEL:**
+
 ```bash
 sudo dnf install ./heliusai_x.y.z.x86_64.rpm
 ```

@@ -27,7 +27,7 @@ export function MetricsFooter({ metrics, promptChars }: MetricsFooterProps) {
   // didn't return them. The "~" prefix flags this as a rough value.
   const estimatedPrompt =
     prompt_tokens > 0 ? null : Math.max(0, Math.round((promptChars ?? 0) / 4));
-  const displayPrompt = prompt_tokens > 0 ? prompt_tokens : estimatedPrompt ?? 0;
+  const displayPrompt = prompt_tokens > 0 ? prompt_tokens : (estimatedPrompt ?? 0);
   const promptIsEstimate = prompt_tokens === 0 && estimatedPrompt !== null;
 
   return (
@@ -60,7 +60,9 @@ export function MetricsFooter({ metrics, promptChars }: MetricsFooterProps) {
           }
         >
           <ArrowUp size={10} />
-          <span className="font-mono">{promptIsEstimate ? `~${displayPrompt}` : displayPrompt}</span>
+          <span className="font-mono">
+            {promptIsEstimate ? `~${displayPrompt}` : displayPrompt}
+          </span>
           <span>{unit('chat.metricsPromptUnit', 'prompt')}</span>
         </span>
       )}

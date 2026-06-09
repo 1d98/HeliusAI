@@ -6,7 +6,6 @@ import IndexRoute from '@/routes/index';
 import ModelsRoute from '@/routes/models';
 import SettingsRoute from '@/routes/settings';
 
-
 type RouteDef = {
   match: (path: string) => boolean;
   render: () => React.ReactNode;

@@ -21,9 +21,7 @@ describe('useSidecarSettings', () => {
   });
 
   test('load fetches and merges with defaults', async () => {
-    vi.mocked(invoke).mockResolvedValueOnce(
-      JSON.stringify({ context_size: 8192 }),
-    );
+    vi.mocked(invoke).mockResolvedValueOnce(JSON.stringify({ context_size: 8192 }));
 
     await useSidecarSettings.getState().load();
 

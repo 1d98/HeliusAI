@@ -132,9 +132,7 @@ describe('MessageInput', () => {
 
   test('file input change adds selected files and resets the input value', () => {
     render(<MessageInput onSend={vi.fn()} />);
-    const input = screen.getByTestId(
-      'message-input-file-input',
-    ) as HTMLInputElement;
+    const input = screen.getByTestId('message-input-file-input') as HTMLInputElement;
     const f = makeFile('note.md', 'text/markdown', 30);
     fireEvent.change(input, makeChangeEvent([f]));
 

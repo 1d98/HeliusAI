@@ -13,7 +13,11 @@ interface State {
   permissions: ToolPermission[];
   loaded: boolean;
   load: () => Promise<void>;
-  set: (tool_id: string, scope: PermissionScope, constraints?: Record<string, unknown>) => Promise<void>;
+  set: (
+    tool_id: string,
+    scope: PermissionScope,
+    constraints?: Record<string, unknown>,
+  ) => Promise<void>;
   remove: (tool_id: string) => Promise<void>;
   resetAll: () => Promise<void>;
 }

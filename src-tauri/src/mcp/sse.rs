@@ -71,10 +71,7 @@ struct SseEvent {
 impl SseTransport {
     /// Connect to an MCP server over HTTP+SSE. `headers` are sent on
     /// the initial `GET /sse` and on every `POST <endpoint>`.
-    pub async fn connect(
-        base_url: &str,
-        headers: HashMap<String, String>,
-    ) -> Result<Self> {
+    pub async fn connect(base_url: &str, headers: HashMap<String, String>) -> Result<Self> {
         let client = Client::builder()
             .user_agent("HeliusAI/0.1")
             .build()
@@ -244,9 +241,7 @@ impl SseTransport {
 
         // Step 3: Read the first event — should be `endpoint`
         let first_event = event_rx.recv().await.ok_or_else(|| {
-            AppError::Internal(
-                "SSE stream closed before sending endpoint event".into(),
-            )
+            AppError::Internal("SSE stream closed before sending endpoint event".into())
         })?;
         if first_event.event != "endpoint" {
             return Err(AppError::Internal(format!(
@@ -257,19 +252,18 @@ impl SseTransport {
         let endpoint_path = first_event.data.trim().to_string();
         // Endpoint is a relative path (e.g. "/messages?sessionId=xxx").
         // Resolve it against the base URL.
-        let endpoint_url = if endpoint_path.starts_with("http://")
-            || endpoint_path.starts_with("https://")
-        {
-            endpoint_path
-        } else {
-            let base = base_url.trim_end_matches('/');
-            let path = if endpoint_path.starts_with('/') {
+        let endpoint_url =
+            if endpoint_path.starts_with("http://") || endpoint_path.starts_with("https://") {
                 endpoint_path
             } else {
-                format!("/{endpoint_path}")
+                let base = base_url.trim_end_matches('/');
+                let path = if endpoint_path.starts_with('/') {
+                    endpoint_path
+                } else {
+                    format!("/{endpoint_path}")
+                };
+                format!("{base}{path}")
             };
-            format!("{base}{path}")
-        };
 
         Ok(Self {
             base_url: base_url.to_string(),
@@ -392,10 +386,9 @@ mod tests {
             .mount(&server)
             .await;
 
-        let transport =
-            SseTransport::connect(&server.uri(), HashMap::new())
-                .await
-                .expect("connect");
+        let transport = SseTransport::connect(&server.uri(), HashMap::new())
+            .await
+            .expect("connect");
         let endpoint = transport.endpoint.lock().await.clone().unwrap();
         assert!(
             endpoint.contains("sessionId=test123"),
@@ -422,10 +415,9 @@ mod tests {
             .mount(&server)
             .await;
 
-        let transport =
-            SseTransport::connect(&server.uri(), HashMap::new())
-                .await
-                .expect("connect");
+        let transport = SseTransport::connect(&server.uri(), HashMap::new())
+            .await
+            .expect("connect");
         transport
             .send(r#"{"jsonrpc":"2.0","id":1,"method":"initialize"}"#)
             .await
@@ -491,10 +483,9 @@ mod tests {
             .mount(&server)
             .await;
 
-        let transport =
-            SseTransport::connect(&server.uri(), HashMap::new())
-                .await
-                .expect("connect");
+        let transport = SseTransport::connect(&server.uri(), HashMap::new())
+            .await
+            .expect("connect");
 
         // Request id=42 first; even though id=7's message arrives
         // first in the stream, recv_for(42) must wait for the
@@ -520,10 +511,9 @@ mod tests {
             )
             .mount(&server)
             .await;
-        let transport =
-            SseTransport::connect(&server.uri(), HashMap::new())
-                .await
-                .expect("connect");
+        let transport = SseTransport::connect(&server.uri(), HashMap::new())
+            .await
+            .expect("connect");
         let err = transport.recv_for(0).await.unwrap_err();
         assert!(err.to_string().contains("notifications"));
     }
@@ -539,10 +529,7 @@ mod tests {
         let res = SseTransport::connect(&server.uri(), HashMap::new()).await;
         match res {
             Ok(_) => panic!("expected error on 503, got Ok"),
-            Err(e) => assert!(
-                e.to_string().contains("503"),
-                "expected 503 in error: {e}"
-            ),
+            Err(e) => assert!(e.to_string().contains("503"), "expected 503 in error: {e}"),
         }
     }
 

@@ -54,9 +54,7 @@ describe('chatReducer', () => {
       const adapted = (content: string) =>
         chatReducer(streamingState, { type: 'THINKING_APPEND', delta: content });
       expect(adapted('reasoning').streamingThinking).toBe('reasoning');
-      expect(
-        adapted('multi-byte ✓').streamingThinking,
-      ).toBe('multi-byte ✓');
+      expect(adapted('multi-byte ✓').streamingThinking).toBe('multi-byte ✓');
     });
   });
 
@@ -167,9 +165,7 @@ describe('chatReducer', () => {
         streamingContent: 'old content',
         streamingThinking: 'old reasoning',
         streamingMetrics: metrics,
-        toolCalls: [
-          { id: 't1', name: 'fn', args: { x: 1 } },
-        ],
+        toolCalls: [{ id: 't1', name: 'fn', args: { x: 1 } }],
         error: 'old error',
       };
       const next = chatReducer(dirty, { type: 'SET_MESSAGES', messages: [] });
@@ -310,9 +306,7 @@ describe('chatReducer', () => {
         name: 'read_file',
         args: { path: '/x' },
       });
-      expect(next.toolCalls).toEqual([
-        { id: 't1', name: 'read_file', args: { path: '/x' } },
-      ]);
+      expect(next.toolCalls).toEqual([{ id: 't1', name: 'read_file', args: { path: '/x' } }]);
     });
 
     it('preserves order across multiple calls', () => {
@@ -395,9 +389,7 @@ describe('chatReducer', () => {
     it('DONE clears toolResults', () => {
       const dirty = {
         ...streamingState,
-        toolResults: [
-          { id: 't1', name: 'read_file', content: {}, isError: false },
-        ],
+        toolResults: [{ id: 't1', name: 'read_file', content: {}, isError: false }],
       };
       const next = chatReducer(dirty, {
         type: 'DONE',
@@ -416,9 +408,7 @@ describe('chatReducer', () => {
     it('SET_MESSAGES clears toolResults on session switch', () => {
       const dirty = {
         ...streamingState,
-        toolResults: [
-          { id: 't1', name: 'read_file', content: {}, isError: false },
-        ],
+        toolResults: [{ id: 't1', name: 'read_file', content: {}, isError: false }],
       };
       const next = chatReducer(dirty, { type: 'SET_MESSAGES', messages: [] });
       expect(next.toolResults).toEqual([]);

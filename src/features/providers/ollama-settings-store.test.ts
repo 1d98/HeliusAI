@@ -5,10 +5,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   invoke: vi.fn(),
 }));
 
-import {
-  DEFAULT_OLLAMA_CONFIG,
-  useOllamaSettings,
-} from './ollama-settings-store';
+import { DEFAULT_OLLAMA_CONFIG, useOllamaSettings } from './ollama-settings-store';
 
 describe('useOllamaSettings', () => {
   beforeEach(() => {
@@ -24,9 +21,7 @@ describe('useOllamaSettings', () => {
   });
 
   test('load fetches and merges with defaults', async () => {
-    vi.mocked(invoke).mockResolvedValueOnce(
-      JSON.stringify({ base_url: 'http://example:1234' }),
-    );
+    vi.mocked(invoke).mockResolvedValueOnce(JSON.stringify({ base_url: 'http://example:1234' }));
 
     await useOllamaSettings.getState().load();
 
@@ -61,15 +56,11 @@ describe('useOllamaSettings', () => {
   });
 
   test('load rejects invalid think_mode', async () => {
-    vi.mocked(invoke).mockResolvedValueOnce(
-      JSON.stringify({ think_mode: 'bogus' }),
-    );
+    vi.mocked(invoke).mockResolvedValueOnce(JSON.stringify({ think_mode: 'bogus' }));
 
     await useOllamaSettings.getState().load();
 
-    expect(useOllamaSettings.getState().config.think_mode).toBe(
-      DEFAULT_OLLAMA_CONFIG.think_mode,
-    );
+    expect(useOllamaSettings.getState().config.think_mode).toBe(DEFAULT_OLLAMA_CONFIG.think_mode);
   });
 
   test('save persists and updates store', async () => {

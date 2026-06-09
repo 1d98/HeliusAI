@@ -22,7 +22,6 @@ import {
 import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
-
 interface Props {
   session: Session;
   active: boolean;
@@ -127,11 +126,7 @@ export function SessionItem({ session, active, onSelect }: Props) {
       )}
     >
       <span className={cn('shrink-0', active ? 'opacity-100' : 'opacity-50')}>
-        {session.pinned ? (
-          <Star size={14} fill="currentColor" />
-        ) : (
-          <MessageSquare size={14} />
-        )}
+        {session.pinned ? <Star size={14} fill="currentColor" /> : <MessageSquare size={14} />}
       </span>
       {editing ? (
         <input
@@ -205,7 +200,9 @@ export function SessionItem({ session, active, onSelect }: Props) {
                 setMenuOpen(false);
               }}
             >
-              {session.archived ? t('session.unarchive', 'Unarchive') : t('session.archive', 'Archive')}
+              {session.archived
+                ? t('session.unarchive', 'Unarchive')
+                : t('session.archive', 'Archive')}
             </MenuItem>
             <MenuItem
               icon={CopyIcon}

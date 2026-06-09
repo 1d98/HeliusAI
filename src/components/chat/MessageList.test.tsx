@@ -8,11 +8,7 @@ import type { ChatMessage } from '@/features/sessions/api';
 describe('MessageList', () => {
   it('returns null when sessionId is missing', () => {
     const { container } = render(
-      <MessageList
-        sessionId={null}
-        messages={[]}
-        streamingContent=""
-      />,
+      <MessageList sessionId={null} messages={[]} streamingContent="" />,
     );
     expect(container.firstChild).toBeNull();
   });
@@ -219,9 +215,7 @@ describe('MessageList', () => {
         streamingContent=""
         streamingThinking=""
         isStreaming={true}
-        toolResults={[
-          { id: 'tc1', name: 'read_file', content: 'x', isError: false },
-        ]}
+        toolResults={[{ id: 'tc1', name: 'read_file', content: 'x', isError: false }]}
       />,
     );
 

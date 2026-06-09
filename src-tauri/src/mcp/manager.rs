@@ -124,14 +124,11 @@ impl McpManager {
                 .await;
         }
 
-        self.statuses.lock().await.insert(
-            server.name.clone(),
-            McpStatus::Connected { tool_count },
-        );
-        self.clients
+        self.statuses
             .lock()
             .await
-            .insert(server.name, Some(client));
+            .insert(server.name.clone(), McpStatus::Connected { tool_count });
+        self.clients.lock().await.insert(server.name, Some(client));
         Ok(())
     }
 
@@ -211,15 +208,12 @@ async fn list_enabled_servers(pool: &SqlitePool) -> Result<Vec<McpServer>> {
             "sse" => super::types::McpTransport::Sse,
             "http" => super::types::McpTransport::Http,
             other => {
-                tracing::warn!(
-                    "MCP: unknown transport '{other}' for server '{name}', skipping"
-                );
+                tracing::warn!("MCP: unknown transport '{other}' for server '{name}', skipping");
                 continue;
             }
         };
-        let config: McpServerConfig = serde_json::from_str(&config_json).map_err(|e| {
-            AppError::Internal(format!("MCP: bad config_json for '{name}': {e}"))
-        })?;
+        let config: McpServerConfig = serde_json::from_str(&config_json)
+            .map_err(|e| AppError::Internal(format!("MCP: bad config_json for '{name}': {e}")))?;
         out.push(McpServer {
             id,
             name,

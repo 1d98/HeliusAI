@@ -53,32 +53,28 @@ export function useToolApproval() {
     let unlisten: UnlistenFn | undefined;
     let cancelled = false;
     (async () => {
-      const u = await listen<ApprovalRequestPayload>(
-        'chat://tool_approval_request',
-        (e) => {
-          if (cancelled) return;
-          if (acceptedSessionRef.current &&
-              e.payload.session_id !== acceptedSessionRef.current) {
-            // User switched sessions; auto-deny the stale request
-            // so the chat loop doesn't hang.
-            void invoke('tool_approval_respond', {
-              requestId: e.payload.request_id,
-              decision: 'deny',
-              toolId: e.payload.tool_id,
-            }).catch(() => undefined);
-            return;
-          }
-          acceptedSessionRef.current = e.payload.session_id;
-          setPending({
-            id: e.payload.tool_call_id,
-            name: e.payload.tool_id,
-            display_name: e.payload.display_name ?? e.payload.tool_id,
-            args: e.payload.args,
-          });
-          setRequestId(e.payload.request_id);
-          setToolId(e.payload.tool_id);
-        },
-      );
+      const u = await listen<ApprovalRequestPayload>('chat://tool_approval_request', (e) => {
+        if (cancelled) return;
+        if (acceptedSessionRef.current && e.payload.session_id !== acceptedSessionRef.current) {
+          // User switched sessions; auto-deny the stale request
+          // so the chat loop doesn't hang.
+          void invoke('tool_approval_respond', {
+            requestId: e.payload.request_id,
+            decision: 'deny',
+            toolId: e.payload.tool_id,
+          }).catch(() => undefined);
+          return;
+        }
+        acceptedSessionRef.current = e.payload.session_id;
+        setPending({
+          id: e.payload.tool_call_id,
+          name: e.payload.tool_id,
+          display_name: e.payload.display_name ?? e.payload.tool_id,
+          args: e.payload.args,
+        });
+        setRequestId(e.payload.request_id);
+        setToolId(e.payload.tool_id);
+      });
       if (cancelled) {
         // The component unmounted while `await listen(...)` was in
         // flight — drop the just-registered listener so the closure
@@ -101,11 +97,7 @@ export function useToolApproval() {
    * closes regardless).
    */
   const decide = useCallback(
-    async (
-      _id: string,
-      decision: ApprovalDecision,
-      _setAlways: boolean,
-    ): Promise<void> => {
+    async (_id: string, decision: ApprovalDecision, _setAlways: boolean): Promise<void> => {
       if (!requestId) {
         setPending(null);
         return;

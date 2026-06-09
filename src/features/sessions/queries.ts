@@ -7,9 +7,7 @@ import { useSessionsStore } from './store';
 export function useSessions(includeArchived = false) {
   const qc = useQueryClient();
   useEffect(() => {
-    const unlisten = onSessionsChanged(() =>
-      qc.invalidateQueries({ queryKey: ['sessions'] }),
-    );
+    const unlisten = onSessionsChanged(() => qc.invalidateQueries({ queryKey: ['sessions'] }));
     return () => {
       unlisten.then((u) => u());
     };
@@ -28,13 +26,7 @@ export function useCreateSession() {
       providerId: string;
       modelId: string;
       systemPrompt?: string;
-    }) =>
-      sessionsApi.create(
-        params.title,
-        params.providerId,
-        params.modelId,
-        params.systemPrompt,
-      ),
+    }) => sessionsApi.create(params.title, params.providerId, params.modelId, params.systemPrompt),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['sessions'] }),
   });
 }

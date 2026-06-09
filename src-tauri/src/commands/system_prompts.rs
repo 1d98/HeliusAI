@@ -29,9 +29,7 @@ impl From<DbPreset> for PresetView {
 }
 
 #[tauri::command]
-pub async fn list_system_prompts(
-    state: tauri::State<'_, AppState>,
-) -> Result<Vec<PresetView>> {
+pub async fn list_system_prompts(state: tauri::State<'_, AppState>) -> Result<Vec<PresetView>> {
     let rows = system_prompts::list(&state.db).await?;
     Ok(rows.into_iter().map(PresetView::from).collect())
 }

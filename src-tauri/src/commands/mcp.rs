@@ -72,16 +72,12 @@ pub async fn list_mcp_servers(state: State<'_, AppState>) -> Result<Vec<McpServe
         };
         // If the stored config is broken, fall back to defaults so
         // the UI still renders the row (and the user can delete it).
-        let config: McpServerConfig =
-            serde_json::from_str(&config_json).unwrap_or_default();
-        let status = statuses
-            .get(&name)
-            .cloned()
-            .unwrap_or(if enabled != 0 {
-                McpStatus::Idle
-            } else {
-                McpStatus::Disabled
-            });
+        let config: McpServerConfig = serde_json::from_str(&config_json).unwrap_or_default();
+        let status = statuses.get(&name).cloned().unwrap_or(if enabled != 0 {
+            McpStatus::Idle
+        } else {
+            McpStatus::Disabled
+        });
         out.push(McpServerView {
             id,
             name,
@@ -127,10 +123,7 @@ pub async fn add_mcp_server(
         config,
         created_at: now,
     };
-    state
-        .mcp
-        .connect_one(server.clone(), &state.tools)
-        .await?;
+    state.mcp.connect_one(server.clone(), &state.tools).await?;
 
     Ok(McpServerView {
         id: server.id,
@@ -170,9 +163,8 @@ async fn load_server_row(state: &State<'_, AppState>, name: &str) -> Result<McpS
     .bind(name)
     .fetch_optional(&state.db)
     .await?;
-    let (id, transport, _enabled, config_json, created_at) = row.ok_or_else(|| {
-        AppError::NotFound(format!("MCP server {name}"))
-    })?;
+    let (id, transport, _enabled, config_json, created_at) =
+        row.ok_or_else(|| AppError::NotFound(format!("MCP server {name}")))?;
     let transport_enum = parse_transport(&transport)?;
     let config: McpServerConfig = serde_json::from_str(&config_json).unwrap_or_default();
     Ok(McpServer {

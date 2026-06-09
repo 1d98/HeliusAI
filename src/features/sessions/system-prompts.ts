@@ -1,7 +1,6 @@
 import type { CustomSystemPrompt } from './system-prompts-api';
 import type { ComponentType } from 'react';
 
-
 import { t } from '@/i18n';
 
 export type PresetId = 'default' | 'coder' | 'translator' | 'analyzer';
@@ -95,10 +94,7 @@ export function matchPresetByPrompt(
  * caller treats the chat as having a free-form custom prompt.
  */
 export function resolvePresetBody(
-  row:
-    | { kind: 'built-in'; id: PresetId }
-    | { kind: 'custom'; id: string }
-    | null,
+  row: { kind: 'built-in'; id: PresetId } | { kind: 'custom'; id: string } | null,
   customs: CustomSystemPrompt[],
   translate: (key: string, fallback?: string) => string = t,
 ): string | null {
@@ -107,4 +103,3 @@ export function resolvePresetBody(
   const c = customs.find((p) => p.id === row.id);
   return c?.body ?? null;
 }
-

@@ -78,11 +78,8 @@ impl Tool for ShellTool {
         cmd.stderr(Stdio::piped());
         cmd.stdin(Stdio::null());
 
-        let result = tokio::time::timeout(
-            std::time::Duration::from_millis(timeout_ms),
-            cmd.output(),
-        )
-        .await;
+        let result =
+            tokio::time::timeout(std::time::Duration::from_millis(timeout_ms), cmd.output()).await;
 
         match result {
             Err(_) => Ok(ToolResult::err(format!(
@@ -126,11 +123,7 @@ mod tests {
             res.content.get("exit_code").and_then(|v| v.as_i64()),
             Some(0)
         );
-        let stdout = res
-            .content
-            .get("stdout")
-            .and_then(|v| v.as_str())
-            .unwrap();
+        let stdout = res.content.get("stdout").and_then(|v| v.as_str()).unwrap();
         assert!(stdout.contains("hello"), "got: {stdout}");
     }
 
@@ -138,7 +131,10 @@ mod tests {
     async fn shell_propagates_non_zero_exit_code() {
         let tool = ShellTool::new();
         let res = tool.execute(json!({"command": "exit 42"})).await.unwrap();
-        assert!(!res.is_error, "non-zero exit is a soft result, not an error");
+        assert!(
+            !res.is_error,
+            "non-zero exit is a soft result, not an error"
+        );
         assert_eq!(
             res.content.get("exit_code").and_then(|v| v.as_i64()),
             Some(42)

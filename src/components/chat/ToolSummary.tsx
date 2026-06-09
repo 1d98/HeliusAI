@@ -15,9 +15,7 @@ export function ToolSummary({ tools }: Props) {
       className="flex items-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 px-3 py-1 ml-1 select-none"
     >
       <Wrench size={10} />
-      <span className="font-medium">
-        {t('chat.usedTools', { count: tools.length })}
-      </span>
+      <span className="font-medium">{t('chat.usedTools', { count: tools.length })}</span>
       <span aria-hidden>·</span>
       <div className="flex flex-wrap gap-1">
         {tools.map((name, i) => (

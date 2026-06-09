@@ -1,7 +1,12 @@
 import { Plus, RefreshCw, Server, Sparkles, Star, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { useMcpStore, type McpConfig, type McpServer, type McpTransport } from '@/features/mcp/store';
+import {
+  useMcpStore,
+  type McpConfig,
+  type McpServer,
+  type McpTransport,
+} from '@/features/mcp/store';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
@@ -227,10 +232,7 @@ function AddServerForm({ onAdd, onCancel }: AddProps) {
       config = {
         type: 'stdio',
         command: command.trim(),
-        args: args
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean),
+        args: args.trim().split(/\s+/).filter(Boolean),
         env: {},
         cwd: null,
       };
@@ -375,10 +377,7 @@ export function McpServers() {
 
   if (!loaded) {
     return (
-      <div
-        className="text-sm text-zinc-500 dark:text-zinc-400"
-        data-testid="mcp-loading"
-      >
+      <div className="text-sm text-zinc-500 dark:text-zinc-400" data-testid="mcp-loading">
         {t('common.loading')}
       </div>
     );

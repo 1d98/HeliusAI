@@ -70,7 +70,12 @@ impl Tool for DeleteFileTool {
             // Verify the directory is actually empty before refusing;
             // empty directories are safe to delete without `recursive`.
             let mut entries = fs::read_dir(&path).await.map_err(AppError::from)?;
-            if entries.next_entry().await.map_err(AppError::from)?.is_some() {
+            if entries
+                .next_entry()
+                .await
+                .map_err(AppError::from)?
+                .is_some()
+            {
                 return Ok(ToolResult::err(format!(
                     "refusing to delete non-empty directory without recursive: true: {}",
                     path.display()

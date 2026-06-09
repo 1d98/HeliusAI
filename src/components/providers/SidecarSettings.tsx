@@ -217,10 +217,7 @@ export function SidecarSettings() {
           data-testid="sidecar-threads"
         />
       </Field>
-      <Field
-        label={t('settings.extraArgs')}
-        hint={t('settings.sidecar.hint.extraArgs')}
-      >
+      <Field label={t('settings.extraArgs')} hint={t('settings.sidecar.hint.extraArgs')}>
         <input
           type="text"
           value={extraArgs}

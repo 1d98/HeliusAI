@@ -50,13 +50,7 @@ export function useRegisterModel() {
       hfRepo: string | null;
       hfFile: string | null;
       filePath: string;
-    }) =>
-      modelsApi.register(
-        params.providerId,
-        params.hfRepo,
-        params.hfFile,
-        params.filePath,
-      ),
+    }) => modelsApi.register(params.providerId, params.hfRepo, params.hfFile, params.filePath),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['local-models'] }),
   });
 }
@@ -97,9 +91,7 @@ export function useStartDownload() {
       resumeFrom?: number;
     }) =>
       downloadApi.start(params).then(() => {
-        useDownloadProgressStore
-          .getState()
-          .addQueued(params.id, params.hfRepo, params.hfFile);
+        useDownloadProgressStore.getState().addQueued(params.id, params.hfRepo, params.hfFile);
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['local-models'] });

@@ -184,12 +184,17 @@ const EN: Dict = {
   'settings.ask': 'Ask',
   'settings.deny': 'Deny',
   'settings.tabs.ariaLabel': 'Provider settings',
-  'settings.sidecar.intro': 'These parameters are used when HeliusAI starts the local llama.cpp server. The server starts automatically when you send a message in a chat using a local model. Defaults are tuned for a modest laptop (8 GB RAM, integrated GPU or no GPU). Raise context size and batch size on a powerful machine.',
-  'settings.sidecar.hint.contextSize': '128 to 1048576. 2048 is a safe default; raise to 4096+ on powerful machines.',
-  'settings.sidecar.hint.gpuLayers': '-1 = offload all to GPU, 0 = CPU only, N = first N layers on GPU. Default 0 is safe for any machine.',
-  'settings.sidecar.hint.batchSize': '32 to 8192. Lower values reduce RAM/VRAM; 256 is safe for 8 GB machines.',
+  'settings.sidecar.intro':
+    'These parameters are used when HeliusAI starts the local llama.cpp server. The server starts automatically when you send a message in a chat using a local model. Defaults are tuned for a modest laptop (8 GB RAM, integrated GPU or no GPU). Raise context size and batch size on a powerful machine.',
+  'settings.sidecar.hint.contextSize':
+    '128 to 1048576. 2048 is a safe default; raise to 4096+ on powerful machines.',
+  'settings.sidecar.hint.gpuLayers':
+    '-1 = offload all to GPU, 0 = CPU only, N = first N layers on GPU. Default 0 is safe for any machine.',
+  'settings.sidecar.hint.batchSize':
+    '32 to 8192. Lower values reduce RAM/VRAM; 256 is safe for 8 GB machines.',
   'settings.sidecar.hint.threads': '0 = auto-detect. 4 is a safe manual value for laptops.',
-  'settings.sidecar.hint.extraArgs': 'Space-separated, e.g. --no-mmap. Leave empty unless you know what you\'re doing.',
+  'settings.sidecar.hint.extraArgs':
+    "Space-separated, e.g. --no-mmap. Leave empty unless you know what you're doing.",
   'settings.sidecar.placeholder.extraArgs': '--no-mmap',
   'settings.sidecar.reset': 'Reset to defaults',
   'settings.sidecar.saved': 'Saved',
@@ -202,7 +207,8 @@ const EN: Dict = {
   'settings.errors.minThreads': 'Must be at least 0',
   'settings.errors.maxThreads': 'Must be at most 128',
   'settings.errors.integer': 'Must be a whole number',
-  'settings.ollama.intro': 'Configure how HeliusAI talks to Ollama. The base URL must point at a running ollama serve instance.',
+  'settings.ollama.intro':
+    'Configure how HeliusAI talks to Ollama. The base URL must point at a running ollama serve instance.',
   'settings.ollama.baseUrl': 'Base URL',
   'settings.ollama.requestTimeout': 'Request timeout (seconds)',
   'settings.ollama.thinkMode': 'Think mode',
@@ -214,7 +220,8 @@ const EN: Dict = {
   'settings.ollama.errors.badProtocol': 'Must be http:// or https://',
   'settings.ollama.errors.minTimeout': 'Must be at least 5 seconds',
   'settings.ollama.errors.maxTimeout': 'Must be at most 3600 seconds (1 hour)',
-  'settings.mcp.intro': 'Model Context Protocol — connect external tool servers. Each server\'s tools become available to the chat; calls prompt for approval before execution.',
+  'settings.mcp.intro':
+    "Model Context Protocol — connect external tool servers. Each server's tools become available to the chat; calls prompt for approval before execution.",
   'settings.mcp.empty': 'No MCP servers yet. Click + Add server to connect one.',
   'settings.mcp.enabled': 'Enabled',
   'settings.mcp.addServer': 'Add server',
@@ -257,7 +264,8 @@ const EN: Dict = {
   'settings.mcp.preset.typeuiShDocs.desc': 'shfmt/shellcheck documentation via mcpservers.org',
   'settings.mcp.preset.custom.name': 'Custom',
   'settings.mcp.preset.custom.desc': 'Configure your own MCP server',
-  'settings.tools.intro': 'Built-in tools extend the chat model with file system access. By default each tool requires approval; choose Always to skip the dialog, or Deny to forbid. Changes apply to the next tool call.',
+  'settings.tools.intro':
+    'Built-in tools extend the chat model with file system access. By default each tool requires approval; choose Always to skip the dialog, or Deny to forbid. Changes apply to the next tool call.',
   'settings.tools.resetAll': 'Reset all to defaults',
 
   'err.modelNotFound': 'Model not found',
@@ -468,7 +476,8 @@ const RU: Dict = {
   'models.scanError': 'Ошибка: {{message}}',
   'models.dropHint': 'Перетащите файлы или папки в эту область, чтобы добавить',
   'models.dropHere': 'Перетащите .gguf файлы или папку сюда',
-  'models.dropOrBrowse': 'Перетащите {{ext}} файлы сюда или перейдите во вкладку {{tab}}, чтобы скачать модель.',
+  'models.dropOrBrowse':
+    'Перетащите {{ext}} файлы сюда или перейдите во вкладку {{tab}}, чтобы скачать модель.',
   'models.loadFailed': 'Не удалось загрузить модели',
   'models.tabs.ariaLabel': 'Разделы моделей',
 
@@ -487,12 +496,18 @@ const RU: Dict = {
   'settings.ask': 'Спрашивать',
   'settings.deny': 'Запретить',
   'settings.tabs.ariaLabel': 'Настройки провайдеров',
-  'settings.sidecar.intro': 'Эти параметры используются, когда HeliusAI запускает локальный llama.cpp сервер. Сервер стартует автоматически при отправке сообщения в чате с локальной моделью. Значения по умолчанию рассчитаны на ноутбук (8 ГБ RAM, интегрированная GPU или без неё). Увеличьте размер контекста и батча на мощной машине.',
-  'settings.sidecar.hint.contextSize': 'от 128 до 1048576. 2048 — безопасное значение по умолчанию; увеличьте до 4096+ на мощных машинах.',
-  'settings.sidecar.hint.gpuLayers': '-1 = всё на GPU, 0 = только CPU, N = первые N слоёв на GPU. 0 безопасен для любой машины.',
-  'settings.sidecar.hint.batchSize': 'от 32 до 8192. Меньшие значения экономят RAM/VRAM; 256 безопасно для 8 ГБ.',
-  'settings.sidecar.hint.threads': '0 = автоопределение. 4 — безопасное ручное значение для ноутбуков.',
-  'settings.sidecar.hint.extraArgs': 'Через пробел, например --no-mmap. Оставьте пустым, если не уверены.',
+  'settings.sidecar.intro':
+    'Эти параметры используются, когда HeliusAI запускает локальный llama.cpp сервер. Сервер стартует автоматически при отправке сообщения в чате с локальной моделью. Значения по умолчанию рассчитаны на ноутбук (8 ГБ RAM, интегрированная GPU или без неё). Увеличьте размер контекста и батча на мощной машине.',
+  'settings.sidecar.hint.contextSize':
+    'от 128 до 1048576. 2048 — безопасное значение по умолчанию; увеличьте до 4096+ на мощных машинах.',
+  'settings.sidecar.hint.gpuLayers':
+    '-1 = всё на GPU, 0 = только CPU, N = первые N слоёв на GPU. 0 безопасен для любой машины.',
+  'settings.sidecar.hint.batchSize':
+    'от 32 до 8192. Меньшие значения экономят RAM/VRAM; 256 безопасно для 8 ГБ.',
+  'settings.sidecar.hint.threads':
+    '0 = автоопределение. 4 — безопасное ручное значение для ноутбуков.',
+  'settings.sidecar.hint.extraArgs':
+    'Через пробел, например --no-mmap. Оставьте пустым, если не уверены.',
   'settings.sidecar.placeholder.extraArgs': '--no-mmap',
   'settings.sidecar.reset': 'Сбросить к значениям по умолчанию',
   'settings.sidecar.saved': 'Сохранено',
@@ -505,7 +520,8 @@ const RU: Dict = {
   'settings.errors.minThreads': 'Минимум 0',
   'settings.errors.maxThreads': 'Максимум 128',
   'settings.errors.integer': 'Должно быть целым числом',
-  'settings.ollama.intro': 'Настройте, как HeliusAI общается с Ollama. Base URL должен указывать на запущенный экземпляр ollama serve.',
+  'settings.ollama.intro':
+    'Настройте, как HeliusAI общается с Ollama. Base URL должен указывать на запущенный экземпляр ollama serve.',
   'settings.ollama.baseUrl': 'Base URL',
   'settings.ollama.requestTimeout': 'Таймаут запроса (сек)',
   'settings.ollama.thinkMode': 'Режим размышлений',
@@ -517,7 +533,8 @@ const RU: Dict = {
   'settings.ollama.errors.badProtocol': 'Должен быть http:// или https://',
   'settings.ollama.errors.minTimeout': 'Минимум 5 секунд',
   'settings.ollama.errors.maxTimeout': 'Максимум 3600 секунд (1 час)',
-  'settings.mcp.intro': 'Model Context Protocol — подключайте внешние серверы инструментов. Инструменты каждого сервера становятся доступны чату; вызовы запрашивают подтверждение перед выполнением.',
+  'settings.mcp.intro':
+    'Model Context Protocol — подключайте внешние серверы инструментов. Инструменты каждого сервера становятся доступны чату; вызовы запрашивают подтверждение перед выполнением.',
   'settings.mcp.empty': 'Пока нет MCP-серверов. Нажмите + Добавить сервер, чтобы подключить.',
   'settings.mcp.enabled': 'Включён',
   'settings.mcp.addServer': 'Добавить сервер',
@@ -560,7 +577,8 @@ const RU: Dict = {
   'settings.mcp.preset.typeuiShDocs.desc': 'Документация shfmt/shellcheck через mcpservers.org',
   'settings.mcp.preset.custom.name': 'Свой',
   'settings.mcp.preset.custom.desc': 'Настройте свой MCP-сервер',
-  'settings.tools.intro': 'Встроенные инструменты расширяют модель файловой системой. По умолчанию каждый вызов требует подтверждения; выберите «Всегда», чтобы пропускать диалог, или «Запретить», чтобы заблокировать. Изменения применяются к следующему вызову.',
+  'settings.tools.intro':
+    'Встроенные инструменты расширяют модель файловой системой. По умолчанию каждый вызов требует подтверждения; выберите «Всегда», чтобы пропускать диалог, или «Запретить», чтобы заблокировать. Изменения применяются к следующему вызову.',
   'settings.tools.resetAll': 'Сбросить все к значениям по умолчанию',
 
   'err.modelNotFound': 'Модель не найдена',
@@ -590,7 +608,8 @@ const RU: Dict = {
   'preset.toast.noChat': 'Сначала создайте чат',
   'preset.edit.title': 'Изменить системный промпт',
   'preset.edit.placeholder': 'Вы полезный AI-ассистент…',
-  'preset.edit.hint': 'Применяется только к текущему чату. Вернитесь к пресету, чтобы перезаписать.',
+  'preset.edit.hint':
+    'Применяется только к текущему чату. Вернитесь к пресету, чтобы перезаписать.',
   'preset.edit.saved': 'Промпт обновлён',
   'preset.menu.change': 'Применить пресет',
   'preset.menu.current': 'Текущий',
@@ -650,22 +669,13 @@ function interpolate(template: string, vars?: Vars): string {
   });
 }
 
-function resolvePluralKey(
-  base: string,
-  locale: Locale,
-  n: number,
-): string {
+function resolvePluralKey(base: string, locale: Locale, n: number): string {
   const rule = PLURAL_RULES[locale] ?? PLURAL_RULES.en;
   const cat = rule(n);
   return `${base}_${cat}`;
 }
 
-function translateRaw(
-  key: TranslationKey,
-  locale: Locale,
-  vars?: Vars,
-  fallback?: string,
-): string {
+function translateRaw(key: TranslationKey, locale: Locale, vars?: Vars, fallback?: string): string {
   const dict = locale === 'ru' ? RU : EN;
   let template: string | undefined = dict[key];
   if (template === undefined && vars && typeof (vars as Vars).count === 'number') {

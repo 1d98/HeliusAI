@@ -1,18 +1,8 @@
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  MessageSquare,
-  Sparkles,
-  Wrench,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, MessageSquare, Sparkles, Wrench } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-import {
-  TOTAL_ONBOARDING_STEPS,
-  useOnboardingStore,
-} from '@/features/system/onboarding-store';
+import { TOTAL_ONBOARDING_STEPS, useOnboardingStore } from '@/features/system/onboarding-store';
 import { useT } from '@/i18n';
 import { cn } from '@/lib/cn';
 
@@ -66,8 +56,7 @@ const STEPS: Step[] = [
 
 export function OnboardingTour() {
   const t = useT();
-  const { completed, currentStep, next, prev, skip, reset } =
-    useOnboardingStore();
+  const { completed, currentStep, next, prev, skip, reset } = useOnboardingStore();
   const [delayed, setDelayed] = useState(false);
   const shouldShow = !completed;
 
@@ -91,10 +80,7 @@ export function OnboardingTour() {
   if (!shouldShow || !delayed) return null;
   if (typeof document === 'undefined') return null;
 
-  const safeStep = Math.min(
-    Math.max(0, currentStep),
-    STEPS.length - 1,
-  );
+  const safeStep = Math.min(Math.max(0, currentStep), STEPS.length - 1);
   const step: Step | undefined = STEPS[safeStep];
   if (!step) return null;
   const isFirst = safeStep === 0;

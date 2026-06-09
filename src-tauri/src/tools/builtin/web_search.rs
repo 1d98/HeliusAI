@@ -78,12 +78,9 @@ impl Tool for WebSearchTool {
             .await
             .map_err(|e| AppError::Internal(e.to_string()))?;
 
-        let link_re = regex::Regex::new(
-            r#"class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>"#,
-        )
-        .unwrap();
-        let snippet_re =
-            regex::Regex::new(r#"class="result__snippet"[^>]*>(.*?)</a>"#).unwrap();
+        let link_re =
+            regex::Regex::new(r#"class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>"#).unwrap();
+        let snippet_re = regex::Regex::new(r#"class="result__snippet"[^>]*>(.*?)</a>"#).unwrap();
         let strip_re = regex::Regex::new(r"<[^>]+>").unwrap();
 
         let mut results: Vec<Value> = Vec::new();
@@ -166,10 +163,8 @@ mod tests {
 
         // Independently parse the sample HTML to validate the
         // regex pipeline.
-        let link_re = regex::Regex::new(
-            r#"class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>"#,
-        )
-        .unwrap();
+        let link_re =
+            regex::Regex::new(r#"class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>"#).unwrap();
         let strip_re = regex::Regex::new(r"<[^>]+>").unwrap();
         let titles: Vec<String> = link_re
             .captures_iter(SAMPLE_HTML)
@@ -181,7 +176,10 @@ mod tests {
         assert_eq!(titles, vec!["First title", "Second title"]);
 
         // Anchor the request was constructed to a real URL.
-        assert!(server.uri().starts_with("http://127.0.0.1:") || server.uri().starts_with("http://localhost:"));
+        assert!(
+            server.uri().starts_with("http://127.0.0.1:")
+                || server.uri().starts_with("http://localhost:")
+        );
     }
 
     #[tokio::test]

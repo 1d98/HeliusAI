@@ -5,7 +5,6 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import remarkGfm from 'remark-gfm';
 
-
 import { MetricsFooter } from './MetricsFooter';
 import { ThinkingBlock } from './ThinkingBlock';
 
@@ -64,8 +63,7 @@ export const MessageItem = memo(function MessageItem({
   if (message.role === 'tool') return null;
 
   const isUser = message.role === 'user';
-  const showActions =
-    message.role === 'assistant' && !isStreaming && !!message.content;
+  const showActions = message.role === 'assistant' && !isStreaming && !!message.content;
 
   return (
     <div
@@ -127,9 +125,7 @@ export const MessageItem = memo(function MessageItem({
           <div
             className={cn(
               'flex gap-1 mt-1.5 transition',
-              isUser
-                ? 'opacity-0 group-hover:opacity-100'
-                : 'opacity-0 group-hover:opacity-100',
+              isUser ? 'opacity-0 group-hover:opacity-100' : 'opacity-0 group-hover:opacity-100',
             )}
           >
             <button

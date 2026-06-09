@@ -11,9 +11,7 @@ describe('useHotkey', () => {
 
   test('fires handler when key and required modifiers match', () => {
     const handler = vi.fn();
-    renderHook(() =>
-      useHotkey({ key: 't', meta: true, shift: true, handler }),
-    );
+    renderHook(() => useHotkey({ key: 't', meta: true, shift: true, handler }));
     fireEvent.keyDown(document, {
       key: 't',
       metaKey: true,
@@ -24,9 +22,7 @@ describe('useHotkey', () => {
 
   test('does not fire if required shift is missing', () => {
     const handler = vi.fn();
-    renderHook(() =>
-      useHotkey({ key: 't', meta: true, shift: true, handler }),
-    );
+    renderHook(() => useHotkey({ key: 't', meta: true, shift: true, handler }));
     fireEvent.keyDown(document, {
       key: 't',
       metaKey: true,
@@ -75,9 +71,7 @@ describe('useHotkey', () => {
 
   test('preventDefault can be disabled', () => {
     const handler = vi.fn();
-    renderHook(() =>
-      useHotkey({ key: 'n', meta: true, handler, preventDefault: false }),
-    );
+    renderHook(() => useHotkey({ key: 'n', meta: true, handler, preventDefault: false }));
     const event = new KeyboardEvent('keydown', {
       key: 'n',
       metaKey: true,
@@ -90,9 +84,7 @@ describe('useHotkey', () => {
 
   test('detaches listener on unmount', () => {
     const handler = vi.fn();
-    const { unmount } = renderHook(() =>
-      useHotkey({ key: 'n', meta: true, handler }),
-    );
+    const { unmount } = renderHook(() => useHotkey({ key: 'n', meta: true, handler }));
     unmount();
     fireEvent.keyDown(document, { key: 'n', metaKey: true });
     expect(handler).not.toHaveBeenCalled();

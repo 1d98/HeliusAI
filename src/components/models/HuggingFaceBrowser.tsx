@@ -30,9 +30,7 @@ export function HuggingFaceBrowser() {
     tauri
       .getAppInfo()
       .then((info) => setModelsDir(info.models_dir))
-      .catch((e: unknown) =>
-        setLoadError(e instanceof Error ? e.message : String(e)),
-      );
+      .catch((e: unknown) => setLoadError(e instanceof Error ? e.message : String(e)));
   }, []);
 
   useEffect(() => {
@@ -61,8 +59,7 @@ export function HuggingFaceBrowser() {
     });
   };
 
-  const providerIdForDownloads =
-    activeProviderId ?? 'llamacpp-local';
+  const providerIdForDownloads = activeProviderId ?? 'llamacpp-local';
 
   return (
     <div className="p-4">
@@ -87,15 +84,9 @@ export function HuggingFaceBrowser() {
         </div>
       )}
 
-      {isLoading && (
-        <div className="mt-3 text-zinc-500 dark:text-zinc-400 text-sm">Searching…</div>
-      )}
+      {isLoading && <div className="mt-3 text-zinc-500 dark:text-zinc-400 text-sm">Searching…</div>}
 
-      {error && (
-        <div className="mt-3 text-sm text-red-600 dark:text-red-400">
-          Search failed.
-        </div>
-      )}
+      {error && <div className="mt-3 text-sm text-red-600 dark:text-red-400">Search failed.</div>}
 
       <div className="grid gap-2 mt-4">
         {search?.models.map((m) => {
@@ -124,9 +115,7 @@ export function HuggingFaceBrowser() {
                 </div>
                 <button
                   type="button"
-                  onClick={() =>
-                    setExpandedRepo(isOpen ? null : m.id)
-                  }
+                  onClick={() => setExpandedRepo(isOpen ? null : m.id)}
                   className="flex items-center gap-1 text-sm h-8 px-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 shrink-0 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition focus:outline-none"
                 >
                   <span>{isOpen ? 'Hide files' : 'Show files'}</span>
@@ -155,7 +144,10 @@ export function HuggingFaceBrowser() {
                           key={f.rfilename}
                           className="flex items-center justify-between gap-2 text-sm"
                         >
-                          <code className="truncate flex-1 text-zinc-700 dark:text-zinc-300" title={f.rfilename}>
+                          <code
+                            className="truncate flex-1 text-zinc-700 dark:text-zinc-300"
+                            title={f.rfilename}
+                          >
                             {f.rfilename}
                           </code>
                           <div className="flex items-center gap-2 shrink-0">
@@ -171,7 +163,9 @@ export function HuggingFaceBrowser() {
                               repo={m.id}
                               file={f.rfilename}
                               onClick={() => handleDownload(m.id, f.rfilename)}
-                              isPending={start.isPending && start.variables?.id === `${m.id}/${f.rfilename}`}
+                              isPending={
+                                start.isPending && start.variables?.id === `${m.id}/${f.rfilename}`
+                              }
                             />
                           </div>
                         </div>
@@ -190,7 +184,10 @@ export function HuggingFaceBrowser() {
         data-active-provider={providerIdForDownloads}
       >
         Downloads will be associated with provider{' '}
-        <code className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">{providerIdForDownloads}</code>.
+        <code className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+          {providerIdForDownloads}
+        </code>
+        .
       </div>
     </div>
   );

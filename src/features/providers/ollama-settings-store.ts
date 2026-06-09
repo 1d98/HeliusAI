@@ -38,9 +38,7 @@ function mergeParsed(parsed: unknown): OllamaConfig {
     request_timeout: isFiniteNumber(r.request_timeout)
       ? r.request_timeout
       : DEFAULT_OLLAMA_CONFIG.request_timeout,
-    think_mode: isValidThinkMode(r.think_mode)
-      ? r.think_mode
-      : DEFAULT_OLLAMA_CONFIG.think_mode,
+    think_mode: isValidThinkMode(r.think_mode) ? r.think_mode : DEFAULT_OLLAMA_CONFIG.think_mode,
   };
 }
 

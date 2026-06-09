@@ -70,9 +70,7 @@ impl McpClient {
                 args,
                 env,
                 cwd,
-            } => Box::new(
-                StdioTransport::spawn(command, args, env.clone(), cwd.clone()).await?,
-            ),
+            } => Box::new(StdioTransport::spawn(command, args, env.clone(), cwd.clone()).await?),
             McpServerConfig::Sse { url, headers } => {
                 Box::new(SseTransport::connect(url, headers.clone()).await?)
             }
@@ -103,9 +101,7 @@ impl McpClient {
                 "clientInfo": { "name": CLIENT_NAME, "version": CLIENT_VERSION }
             })),
         };
-        transport
-            .send(&serde_json::to_string(&init_req)?)
-            .await?;
+        transport.send(&serde_json::to_string(&init_req)?).await?;
         let init_resp = transport.recv_for(1).await?;
         if let Some(err) = init_resp.error {
             return Err(AppError::Internal(format!(
@@ -124,9 +120,7 @@ impl McpClient {
             method: "notifications/initialized".into(),
             params: None,
         };
-        transport
-            .send(&serde_json::to_string(&notif)?)
-            .await?;
+        transport.send(&serde_json::to_string(&notif)?).await?;
 
         // Extract server info from result if present
         let server_info = init_resp.result.clone();
@@ -142,9 +136,7 @@ impl McpClient {
     pub async fn list_tools(&self) -> Result<Vec<McpToolInfo>> {
         let mut state = self.state.lock().await;
         let ClientState::Connected {
-            transport,
-            next_id,
-            ..
+            transport, next_id, ..
         } = &mut *state
         else {
             return Err(AppError::Internal("MCP client not connected".into()));
@@ -158,9 +150,7 @@ impl McpClient {
             method: "tools/list".into(),
             params: Some(serde_json::json!({})),
         };
-        transport
-            .send(&serde_json::to_string(&req)?)
-            .await?;
+        transport.send(&serde_json::to_string(&req)?).await?;
         let resp = transport.recv_for(id).await?;
         if let Some(err) = resp.error {
             return Err(AppError::Internal(format!(
@@ -168,9 +158,9 @@ impl McpClient {
                 err.message, err.code
             )));
         }
-        let result = resp.result.ok_or_else(|| {
-            AppError::Internal("MCP tools/list missing result".into())
-        })?;
+        let result = resp
+            .result
+            .ok_or_else(|| AppError::Internal("MCP tools/list missing result".into()))?;
         let tools: Vec<McpToolInfo> = serde_json::from_value(
             result
                 .get("tools")
@@ -187,9 +177,7 @@ impl McpClient {
     ) -> Result<McpCallResult> {
         let mut state = self.state.lock().await;
         let ClientState::Connected {
-            transport,
-            next_id,
-            ..
+            transport, next_id, ..
         } = &mut *state
         else {
             return Err(AppError::Internal("MCP client not connected".into()));
@@ -206,9 +194,7 @@ impl McpClient {
                 "arguments": arguments,
             })),
         };
-        transport
-            .send(&serde_json::to_string(&req)?)
-            .await?;
+        transport.send(&serde_json::to_string(&req)?).await?;
         let resp = transport.recv_for(id).await?;
         if let Some(err) = resp.error {
             return Err(AppError::Internal(format!(
@@ -216,9 +202,9 @@ impl McpClient {
                 err.message, err.code
             )));
         }
-        let result = resp.result.ok_or_else(|| {
-            AppError::Internal("MCP tools/call missing result".into())
-        })?;
+        let result = resp
+            .result
+            .ok_or_else(|| AppError::Internal("MCP tools/call missing result".into()))?;
         let call_result: McpCallResult = serde_json::from_value(result)?;
         Ok(call_result)
     }
@@ -246,8 +232,8 @@ impl McpClient {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::types::McpTransport;
+    use super::*;
     use std::collections::HashMap;
     use std::path::PathBuf;
 

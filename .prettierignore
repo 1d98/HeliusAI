@@ -6,8 +6,10 @@ playwright-report
 test-results
 src-tauri/target
 src-tauri/binaries
+src-tauri/gen
 .opencode
 .agents
 pnpm-lock.yaml
 *.min.js
 *.min.css
+CHANGELOG.md

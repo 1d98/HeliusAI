@@ -88,12 +88,7 @@ describe('Modal', () => {
 
   test('renders footer when provided', () => {
     render(
-      <Modal
-        open={true}
-        onClose={() => {}}
-        title="t"
-        footer={<button type="button">OK</button>}
-      >
+      <Modal open={true} onClose={() => {}} title="t" footer={<button type="button">OK</button>}>
         <span>body</span>
       </Modal>,
     );
